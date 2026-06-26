@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Employer Dashboard – Job Portal</title>
+  <link rel="icon" href="/Assets/BrandLogo.png" type="image/x-icon">
+  <!-- Bootstrap Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="/CSS/Employer/Employer.css">
+</head>
+<body>
+
+  <!--=======================================================
+      TOAST CONTAINER — appended via JS
+  =======================================================-->
+  <div id="toastBox"></div>
+
+  <!--=======================================================
+      CONFIRM DIALOG — custom confirm box
+  =======================================================-->
+  <div class="confirm-bg" id="confirmBg" onclick="if(event.target===this)closeConfirm()">
+    <div class="confirm-box">
+      <div class="icon" id="confirmIcon">⚠️</div>
+      <h5 id="confirmTitle">Are you sure?</h5>
+      <p  id="confirmMsg">This action cannot be undone.</p>
+      <div class="confirm-btns">
+        <button class="btn-secondary" onclick="closeConfirm()">Cancel</button>
+        <button class="btn-primary"   id="confirmBtn" onclick="confirmYes()">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!--=======================================================
+      MOBILE OVERLAY (shown when sidebar open on mobile)
+  =======================================================-->
+  <div class="mob-overlay" id="mobOverlay" onclick="closeSidebar()"></div>
+
+  <!--=======================================================
+      SIDEBAR NAVIGATION
+  =======================================================-->
+  <aside class="sidebar" id="sidebar">
+
+    <!-- Brand Logo -->
+    <div class="sb-brand">
+      <div class="sb-brand-icon"><a href="/Pages/Employer/Employer.html"><img src="/Assets/BrandLogo.png" height="41" width="45" alt=""></a></div>
+      <div>
+        <div class="sb-brand-name" style="padding-left: 10px;">JobPortal</div>
+        <div class="sb-brand-tag" style="padding-left: 10px;">Employer Panel</div>
+      </div>
+    </div>
+
+    <!-- Company Info -->
+    <div class="sb-company">
+      <div class="sb-co-avatar"><img src="/Assets/zoho.png" width="55" alt=""></div>
+      <div>
+        <div class="sb-co-name">Zoho Corporation</div>
+        <span class="sb-co-badge">✔ Verified</span>
+      </div>
+    </div>
+
+    <!-- Navigation Links -->
+    <nav>
+      <div class="sb-section">Main</div>
+      <!-- Each button calls showPage() with the page id -->
+      <button class="sb-link active" onclick="showPage('dashboard', this)">
+        <img src="/Assets/Employer/speedometer.png" width="20" alt=""> Dashboard
+      </button>
+
+      <div class="sb-section">Recruitment</div>
+      <button class="sb-link" onclick="showPage('post-job', this)">
+        <img src="/Assets/Employer/circle.png" width="20" alt=""> Post a Job
+      </button>
+      <button class="sb-link" onclick="showPage('my-jobs', this)">
+        <img src="/Assets/Employer/briefcase.png" width="20" alt=""> My Job Posts
+      </button>
+      <button class="sb-link" onclick="showPage('applications', this)">
+        <img src="/Assets/Employer/user.png" width="20" alt=""> Applications
+      </button>
+      <button class="sb-link" onclick="showPage('shortlisted', this)">
+        <img src="/Assets/Employer/bookmark.png" width="20" alt=""> Shortlisted
+      </button>
+
+      <div class="sb-section">Company</div>
+      <button class="sb-link" onclick="showPage('company-profile', this)">
+        <img src="/Assets/Employer/residential.png" width="20" alt=""> Company Profile
+      </button>
+      <button class="sb-link" onclick="showPage('notifications', this)">
+        <img src="/Assets/Employer/notification-bell.png" width="20" alt=""> Notifications
+      </button>
+
+      <div class="sb-section">Account</div>
+      <button class="sb-link" onclick="showPage('settings', this)">
+        <img src="/Assets/Employer/gear.png" width="20" alt=""> Settings
+      </button>
+      <button class="sb-link logout" onclick="doLogout()">
+        <img src="/Assets/Employer/log-out.png" width="20" alt=""></i> Logout
+      </button>
+    </nav>
+
+    <!-- Sidebar version footer -->
+    <div class="sb-footer">Employer Dashboard v1.0</div>
+  </aside>
+
+  <!--=======================================================
+      TOP NAVIGATION BAR
+  =======================================================-->
+  <div class="topbar">
+
+    <!-- Left: hamburger + page title -->
+    <div class="tb-left" style="display:flex;align-items:center;gap:12px;">
+      <!-- Hamburger button for mobile sidebar toggle -->
+      <button class="tb-btn" id="hamburger" onclick="toggleSidebar()"
+              style="border:none;background:none;font-size:20px;color:var(--text-sec);cursor:pointer;">
+        <i class="bi bi-list"></i>
+      </button>
+      <div>
+        <h6 id="pageTitle">Dashboard</h6>
+        <p  id="pageSubtitle">Welcome back, Zoho Corporation</p>
+      </div>
+    </div>
+
+    <!-- Right: Notification Bell + Avatar -->
+    <div class="tb-right">
+
+      <!-- Notification Bell with unread dot -->
+      <div style="position:relative;">
+        <button class="tb-btn" onclick="toggleDropdown('notifDD', event)" title="Notifications">
+          <i class="bi bi-bell"></i>
+          <span class="tb-dot"></span>
+        </button>
+
+        <!-- Notification dropdown panel -->
+        <div class="notif-dd" id="notifDD">
+          <div class="nd-head">
+            <h6>🔔 Notifications</h6>
+            <span onclick="toast('All notifications cleared', 'info')">Clear all</span>
+          </div>
+          <!-- Notification items — unread highlighted with bg -->
+          <div class="nd-item unread">
+            <div class="nd-icon" style="background:var(--green-light);">
+              <i class="bi bi-person-check" style="color:var(--green);"></i>
+            </div>
+            <div>
+              <div class="nd-text">Sowmi applied for <b>Software Developer</b></div>
+              <div class="nd-time">5 min ago</div>
+            </div>
+          </div>
+          <div class="nd-item unread">
+            <div class="nd-icon" style="background:var(--primary-light);">
+              <i class="bi bi-shield-check" style="color:var(--primary);"></i>
+            </div>
+            <div>
+              <div class="nd-text">Your job post was <b>approved</b> by admin</div>
+              <div class="nd-time">2 hr ago</div>
+            </div>
+          </div>
+          <div class="nd-item">
+            <div class="nd-icon" style="background:var(--amber-light);">
+              <i class="bi bi-exclamation-triangle" style="color:var(--amber);"></i>
+            </div>
+            <div>
+              <div class="nd-text">Job post <b>Data Analyst</b> expires in 3 days</div>
+              <div class="nd-time">Yesterday</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Avatar / Profile dropdown -->
+      <div style="position:relative;">
+        <div class="tb-avatar" onclick="toggleDropdown('avatarDD', event)" title="Account">ZC</div>
+
+        <div class="avatar-dd" id="avatarDD">
+          <div class="av-head">
+            <div class="name">Zoho Corporation</div>
+            <div class="role">Verified Employer</div>
+          </div>
+          <button class="av-item" onclick="showPage('company-profile',null); closeDropdowns();">
+            <img src="/Assets/Employer/residential.png" width="20" alt=""> Company Profile
+          </button>
+          <button class="av-item" onclick="showPage('settings',null); closeDropdowns();">
+            <img src="/Assets/Employer/gear.png" width="20" alt=""> Settings
+          </button>
+          <button class="av-item danger" onclick="doLogout()">
+            <img src="/Assets/Employer/log-out.png" width="20" alt=""> Logout
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!--=======================================================
+      MAIN CONTENT AREA
+      Each .page div is a separate section/tab
+  =======================================================-->
+  <div class="main">
+
+    <!--===================================================
+        PAGE 1: DASHBOARD (landing page after login)
+    ===================================================-->
+    <div class="page active" id="page-dashboard">
+
+      <!-- Summary stat cards row -->
+      <div class="cards-row">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--primary-light);">
+            <i class="bi bi-briefcase-fill" style="color:var(--primary);"></i>
+          </div>
+          <div>
+            <div class="stat-val">12</div>
+            <div class="stat-label">Jobs Posted</div>
+            <div class="stat-trend up">↑ +3 this month</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--cyan-light);">
+            <i class="bi bi-people-fill" style="color:var(--cyan);"></i>
+          </div>
+          <div>
+            <div class="stat-val">248</div>
+            <div class="stat-label">Total Applications</div>
+            <div class="stat-trend up">↑ +42 this week</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--green-light);">
+            <i class="bi bi-bookmark-star-fill" style="color:var(--green);"></i>
+          </div>
+          <div>
+            <div class="stat-val">36</div>
+            <div class="stat-label">Shortlisted</div>
+            <div class="stat-trend up">↑ +8</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--amber-light);">
+            <i class="bi bi-calendar-check" style="color:var(--amber);"></i>
+          </div>
+          <div>
+            <div class="stat-val">14</div>
+            <div class="stat-label">Interviews Scheduled</div>
+            <div class="stat-trend up">↑ +5</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--purple-light);">
+            <i class="bi bi-check-circle-fill" style="color:var(--purple);"></i>
+          </div>
+          <div>
+            <div class="stat-val">9</div>
+            <div class="stat-label">Hired</div>
+            <div class="stat-trend up">↑ +2</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--red-light);">
+            <i class="bi bi-x-circle-fill" style="color:var(--red);"></i>
+          </div>
+          <div>
+            <div class="stat-val">6</div>
+            <div class="stat-label">Active Jobs</div>
+            <div class="stat-trend dn">↓ -1 expired</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts: Applications trend + Applicant status donut -->
+      <div class="chart-grid">
+        <div class="card">
+          <div class="card-head">
+            <h6><i class="bi bi-graph-up" style="color:var(--primary);"></i> Application Trends</h6>
+          </div>
+          <div class="card-body">
+            <!-- Chart.js line chart rendered in JS -->
+            <canvas id="dashLineChart" style="height:220px;"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h6><i class="bi bi-pie-chart" style="color:var(--green);"></i> Applicant Status</h6>
+          </div>
+          <div class="card-body" style="display:flex;align-items:center;justify-content:center;min-height:220px;">
+            <!-- Chart.js doughnut chart -->
+            <canvas id="dashDoughnut" style="max-width:200px;max-height:200px;"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Applications quick-view table -->
+      <div class="card">
+        <div class="card-head">
+          <h6><i class="bi bi-clock-history" style="color:var(--amber);"></i> Recent Applications</h6>
+          <!-- Button to navigate to full applications page -->
+          <button class="btn-outline" style="font-size:12px;padding:5px 12px;"
+                  onclick="showPage('applications', this)">
+            View All
+          </button>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Applicant</th><th>Job Role</th><th>Applied</th><th>Status</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Sample recent application rows -->
+              <tr>
+                <td>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <div class="avatar-init" style="background:var(--primary-light);color:var(--primary);">KM</div>
+                    <div>
+                      <div style="font-weight:600;color:var(--text);">Sowmi</div>
+                      <div style="font-size:11px;color:var(--text-muted);">sowmi@gmail.com</div>
+                    </div>
+                  </div>
+                </td>
+                <td>Software Developer</td>
+                <td>Today, 9:30 AM</td>
+                <td><span class="badge b-amber">New</span></td>
+                <td>
+                  <button class="btn-act ba-blue" onclick="toast('Viewing Sowmi', 'info')">
+                    <i class="bi bi-eye"></i> View
+                  </button>
+                  <button class="btn-act ba-green" onclick="toast('Shortlisted Sowmi', 'success')">
+                    <i class="bi bi-bookmark-plus"></i>
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <div class="avatar-init" style="background:var(--cyan-light);color:var(--cyan);">VS</div>
+                    <div>
+                      <div style="font-weight:600;color:var(--text);">Vihaan</div>
+                      <div style="font-size:11px;color:var(--text-muted);">vihaan@gmail.com</div>
+                    </div>
+                  </div>
+                </td>
+                <td>Data Analyst</td>
+                <td>Yesterday, 3:15 PM</td>
+                <td><span class="badge b-blue">Reviewing</span></td>
+                <td>
+                  <button class="btn-act ba-blue" onclick="toast('Viewing Vihaan', 'info')">
+                    <i class="bi bi-eye"></i> View
+                  </button>
+                  <button class="btn-act ba-purple" onclick="toast('Interview scheduled for Vihaan', 'success')">
+                    <i class="bi bi-calendar-plus"></i>
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <div class="avatar-init" style="background:var(--purple-light);color:var(--purple);">AR</div>
+                    <div>
+                      <div style="font-weight:600;color:var(--text);">Gokz</div>
+                      <div style="font-size:11px;color:var(--text-muted);">gokz@gmail.com</div>
+                    </div>
+                  </div>
+                </td>
+                <td>UI/UX Designer</td>
+                <td>2 days ago</td>
+                <td><span class="badge b-green">Shortlisted</span></td>
+                <td>
+                  <button class="btn-act ba-blue"><i class="bi bi-eye"></i> View</button>
+                  <button class="btn-act ba-amber" onclick="toast('Interview rescheduled', 'warning')">
+                    <i class="bi bi-pencil"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!--===================================================
+        PAGE 2: POST A JOB FORM
+    ===================================================-->
+    <div class="page" id="page-post-job">
+      <div class="card" style="max-width:760px;">
+        <div class="card-head">
+          <h6><i class="bi bi-plus-circle" style="color:var(--primary);"></i> Post a New Job</h6>
+        </div>
+        <div class="card-body">
+
+          <!-- Job Title -->
+          <div class="form-row">
+            <div class="form-group">
+              <label>Job Title *</label>
+              <input type="text" id="jTitle" class="form-control" placeholder="e.g. Software Developer"/>
+              <div class="field-error" id="jTitleErr">Job title is required.</div>
+            </div>
+            <div class="form-group">
+              <label>Category *</label>
+              <select id="jCategory" class="form-control">
+                <option value="">Select category…</option>
+                <option>Engineering</option>
+                <option>Design</option>
+                <option>Data Science</option>
+                <option>Marketing</option>
+                <option>HR & Admin</option>
+                <option>Sales</option>
+                <option>Operations</option>
+              </select>
+              <div class="field-error" id="jCategoryErr">Please select a category.</div>
+            </div>
+          </div>
+
+          <!-- Location & Job Type -->
+          <div class="form-row">
+            <div class="form-group">
+              <label>Location *</label>
+              <input type="text" id="jLocation" class="form-control" placeholder="e.g. Chennai, Remote"/>
+              <div class="field-error" id="jLocationErr">Location is required.</div>
+            </div>
+            <div class="form-group">
+              <label>Job Type</label>
+              <select id="jType" class="form-control">
+                <option>Full-Time</option>
+                <option>Part-Time</option>
+                <option>Remote</option>
+                <option>Internship</option>
+                <option>Contract</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Salary Range & Experience -->
+          <div class="form-row">
+            <div class="form-group">
+              <label>Salary Range (₹/month)</label>
+              <input type="text" id="jSalary" class="form-control" placeholder="e.g. 30,000 – 60,000"/>
+            </div>
+            <div class="form-group">
+              <label>Experience Required</label>
+              <select id="jExp" class="form-control">
+                <option>Fresher (0-1 yr)</option>
+                <option>1-3 years</option>
+                <option>3-5 years</option>
+                <option>5+ years</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Openings & Deadline -->
+          <div class="form-row">
+            <div class="form-group">
+              <label>No. of Openings</label>
+              <input type="number" id="jOpenings" class="form-control" value="1" min="1"/>
+            </div>
+            <div class="form-group">
+              <label>Application Deadline</label>
+              <input type="date" id="jDeadline" class="form-control"/>
+            </div>
+          </div>
+
+          <!-- Job Description -->
+          <div class="form-group">
+            <label>Job Description *</label>
+            <textarea id="jDesc" class="form-control" rows="4"
+                      placeholder="Describe the role, responsibilities, team, etc…"></textarea>
+            <div class="field-error" id="jDescErr">Job description is required.</div>
+          </div>
+
+          <!-- Required Skills -->
+          <div class="form-group">
+            <label>Required Skills</label>
+            <input type="text" id="jSkills" class="form-control"
+                   placeholder="e.g. JavaScript, React.js, Node.js (comma separated)"/>
+          </div>
+
+          <!-- Form action buttons -->
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+            <button class="btn-primary" onclick="postJob()">
+              <i class="bi bi-send"></i> Post Job
+            </button>
+            <button class="btn-secondary" onclick="saveDraft()">
+              <i class="bi bi-save"></i> Save as Draft
+            </button>
+            <button class="btn-secondary" onclick="clearJobForm()">
+              <i class="bi bi-x-circle"></i> Clear
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!--===================================================
+        PAGE 3: MY JOB POSTS
+    ===================================================-->
+    <div class="page" id="page-my-jobs">
+
+      <!-- Filter bar: search + status filter -->
+      <div class="filter-bar">
+        <input type="text" class="form-control" placeholder="🔍 Search jobs…"
+               oninput="filterTable(this.value, 'jobsTbody')"/>
+        <select class="form-control" style="max-width:160px;"
+                onchange="filterByStatus(this.value, 'jobsTbody')">
+          <option value="">All Status</option>
+          <option>Active</option>
+          <option>Pending</option>
+          <option>Closed</option>
+          <option>Draft</option>
+        </select>
+        <!-- Quick navigate to post a job -->
+        <button class="btn-primary" onclick="showPage('post-job', null)">
+          <i class="bi bi-plus"></i> Post New Job
+        </button>
+      </div>
+
+      <!-- Job posts displayed as cards -->
+      <div id="jobsList"></div>
+    </div>
+
+    <!--===================================================
+        PAGE 4: APPLICATIONS (all applicants across jobs)
+    ===================================================-->
+    <div class="page" id="page-applications">
+
+      <!-- Status summary mini cards -->
+      <div class="cards-row" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px;">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--primary-light);">
+            <i class="bi bi-people-fill" style="color:var(--primary);"></i>
+          </div>
+          <div><div class="stat-val">248</div><div class="stat-label">Total</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--amber-light);">
+            <i class="bi bi-hourglass-split" style="color:var(--amber);"></i>
+          </div>
+          <div><div class="stat-val">112</div><div class="stat-label">Under Review</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--green-light);">
+            <i class="bi bi-bookmark-star" style="color:var(--green);"></i>
+          </div>
+          <div><div class="stat-val">36</div><div class="stat-label">Shortlisted</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--red-light);">
+            <i class="bi bi-x-circle" style="color:var(--red);"></i>
+          </div>
+          <div><div class="stat-val">58</div><div class="stat-label">Rejected</div></div>
+        </div>
+      </div>
+
+      <!-- Applications table -->
+      <div class="card">
+        <div class="card-head">
+          <h6><i class="bi bi-file-earmark-person" style="color:var(--primary);"></i> All Applications</h6>
+          <!-- Search filter for this table -->
+          <input type="text" class="form-control" placeholder="🔍 Search applicant…"
+                 style="max-width:200px;" oninput="filterTable(this.value,'appsTbody')"/>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Applicant</th><th>Job Role</th><th>Applied On</th>
+                <th>Experience</th><th>Status</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="appsTbody">
+              <!-- Rows rendered by JS renderApplications() -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!--===================================================
+        PAGE 5: SHORTLISTED CANDIDATES
+    ===================================================-->
+    <div class="page" id="page-shortlisted">
+      <div class="card">
+        <div class="card-head">
+          <h6><i class="bi bi-bookmark-star-fill" style="color:var(--green);"></i> Shortlisted Candidates</h6>
+          <button class="btn-primary" style="font-size:12px;padding:6px 14px;"
+                  onclick="toast('Export ready!', 'success')">
+            <i class="bi bi-download"></i> Export List
+          </button>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Candidate</th><th>Applied For</th><th>Shortlisted On</th>
+                <th>Interview Date</th><th>Status</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Shortlisted candidate rows -->
+              <tr>
+                <td>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <div class="avatar-init" style="background:var(--green-light);color:var(--green);">AR</div>
+                    <div>
+                      <div style="font-weight:600;color:var(--text);">Gokz</div>
+                      <div style="font-size:11px;color:var(--text-muted);">gokz@gmail.com</div>
+                    </div>
+                  </div>
+                </td>
+                <td>UI/UX Designer</td>
+                <td>10 Jun 2025</td>
+                <td>15 Jun 2025</td>
+                <td><span class="badge b-purple">Interview Scheduled</span></td>
+                <td>
+                  <button class="btn-act ba-blue" onclick="toast('Viewing Gokz', 'info')">
+                    <i class="bi bi-eye"></i>
+                  </button>
+                  <button class="btn-act ba-green" onclick="toast('Gokz marked as Hired!', 'success')">
+                    <i class="bi bi-check-circle"></i> Hire
+                  </button>
+                  <button class="btn-act ba-red" onclick="confirmAction('Remove Candidate', 'Remove Gokz from shortlist?', ()=>toast('Removed from shortlist','warning'))">
+                    <i class="bi bi-x-circle"></i>
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <div class="avatar-init" style="background:var(--primary-light);color:var(--primary);">KM</div>
+                    <div>
+                      <div style="font-weight:600;color:var(--text);">Sowmi</div>
+                      <div style="font-size:11px;color:var(--text-muted);">sowmi@gmail.com</div>
+                    </div>
+                  </div>
+                </td>
+                <td>Software Developer</td>
+                <td>11 Jun 2025</td>
+                <td>16 Jun 2025</td>
+                <td><span class="badge b-amber">Interview Pending</span></td>
+                <td>
+                  <button class="btn-act ba-blue"><i class="bi bi-eye"></i></button>
+                  <button class="btn-act ba-green" onclick="toast('Sowmi Hired!', 'success')">
+                    <i class="bi bi-check-circle"></i> Hire
+                  </button>
+                  <button class="btn-act ba-red" onclick="confirmAction('Remove Candidate','Remove Sowmi?',()=>toast('Removed','warning'))">
+                    <i class="bi bi-x-circle"></i>
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <div class="avatar-init" style="background:var(--cyan-light);color:var(--cyan);">VS</div>
+                    <div>
+                      <div style="font-weight:600;color:var(--text);">Vihaan</div>
+                      <div style="font-size:11px;color:var(--text-muted);">vihaan@gmail.com</div>
+                    </div>
+                  </div>
+                </td>
+                <td>Data Analyst</td>
+                <td>12 Jun 2025</td>
+                <td>18 Jun 2025</td>
+                <td><span class="badge b-green">Interview Done</span></td>
+                <td>
+                  <button class="btn-act ba-blue"><i class="bi bi-eye"></i></button>
+                  <button class="btn-act ba-green" onclick="toast('Vihaan Hired!', 'success')">
+                    <i class="bi bi-check-circle"></i> Hire
+                  </button>
+                  <button class="btn-act ba-red" onclick="confirmAction('Remove','Remove Vihaan?',()=>toast('Removed','warning'))">
+                    <i class="bi bi-x-circle"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!--===================================================
+        PAGE 6: COMPANY PROFILE
+    ===================================================-->
+    <div class="page" id="page-company-profile">
+      <div style="display:grid;grid-template-columns:1fr 2fr;gap:20px;align-items:start;">
+
+        <!-- Profile completion card -->
+        <div>
+          <div class="card">
+            <div class="card-body" style="text-align:center;">
+              <!-- Company logo placeholder -->
+              <div style="width:72px;height:72px;border-radius:50%;
+                          background:linear-gradient(135deg,var(--primary),var(--cyan));
+                          display:flex;align-items:center;justify-content:center;
+                          font-size:26px;font-weight:800;color:#fff;margin:0 auto 12px;">
+                ZC
+              </div>
+              <div style="font-size:16px;font-weight:800;">Zoho Corporation</div>
+              <div style="font-size:12px;color:var(--text-muted);margin:4px 0 12px;">IT Services & Software</div>
+              <span class="badge b-green" style="font-size:12px;">✔ Verified Employer</span>
+
+              <!-- Profile completion progress bar -->
+              <div style="margin-top:18px;text-align:left;">
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;">
+                  <span style="font-weight:600;">Profile Completion</span>
+                  <span style="color:var(--primary);font-weight:700;">80%</span>
+                </div>
+                <div class="progress-wrap">
+                  <div class="progress-fill" style="width:80%;"></div>
+                </div>
+                <div style="font-size:11px;color:var(--text-muted);margin-top:6px;">
+                  Add website & social links to reach 100%
+                </div>
+              </div>
+
+              <button class="btn-primary" style="margin-top:16px;width:100%;"
+                      onclick="toast('Editing company logo', 'info')">
+                <i class="bi bi-camera"></i> Change Logo
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Company details form -->
+        <div class="card">
+          <div class="card-head">
+            <h6><i class="bi bi-building" style="color:var(--primary);"></i> Company Information</h6>
+          </div>
+          <div class="card-body">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Company Name</label>
+                <input type="text" class="form-control" value="Zoho Corporation"/>
+              </div>
+              <div class="form-group">
+                <label>Industry</label>
+                <select class="form-control">
+                  <option selected>IT Services & Software</option>
+                  <option>Manufacturing</option>
+                  <option>Healthcare</option>
+                  <option>Finance</option>
+                  <option>Education</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Company Size</label>
+                <select class="form-control">
+                  <option>1-10</option><option>11-50</option>
+                  <option>51-200</option><option selected>201-500</option>
+                  <option>500+</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Founded Year</label>
+                <input type="number" class="form-control" value="1996"/>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Headquarters</label>
+                <input type="text" class="form-control" value="Chennai, Tamil Nadu"/>
+              </div>
+              <div class="form-group">
+                <label>Website</label>
+                <input type="url" class="form-control" value="https://zoho.com" placeholder="https://…"/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>About Company</label>
+              <textarea class="form-control" rows="3">Zoho Corporation is a leading software company offering business applications and productivity tools worldwide.</textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Contact Email</label>
+                <input type="email" class="form-control" value="careers@zoho.com"/>
+              </div>
+              <div class="form-group">
+                <label>Contact Phone</label>
+                <input type="tel" class="form-control" value="+91 9876543210"/>
+              </div>
+            </div>
+            <button class="btn-primary" onclick="toast('Company profile saved!', 'success')">
+              <i class="bi bi-check-lg"></i> Save Profile
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!--===================================================
+        PAGE 7: NOTIFICATIONS
+    ===================================================-->
+    <div class="page" id="page-notifications">
+      <div class="card">
+        <div class="card-head">
+          <h6><i class="bi bi-bell" style="color:var(--primary);"></i> All Notifications</h6>
+          <button class="btn-secondary" style="font-size:12px;padding:5px 12px;"
+                  onclick="toast('All marked as read', 'info')">
+            <i class="bi bi-check2-all"></i> Mark all read
+          </button>
+        </div>
+        <div id="notifList" style="padding:0 6px 6px;"></div>
+      </div>
+    </div>
+
+    <!--===================================================
+        PAGE 8: SETTINGS
+    ===================================================-->
+    <div class="page" id="page-settings">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+
+        <!-- Change password card -->
+        <div class="card">
+          <div class="card-head">
+            <h6><i class="bi bi-shield-lock" style="color:var(--primary);"></i> Change Password</h6>
+          </div>
+          <div class="card-body">
+            <div class="form-group">
+              <label>Current Password</label>
+              <input type="password" id="curPwd" class="form-control" placeholder="••••••••"/>
+            </div>
+            <div class="form-group">
+              <label>New Password</label>
+              <input type="password" id="newPwd" class="form-control" placeholder="Min 8 characters"/>
+            </div>
+            <div class="form-group">
+              <label>Confirm Password</label>
+              <input type="password" id="cfmPwd" class="form-control" placeholder="Re-enter password"/>
+            </div>
+            <button class="btn-primary" onclick="changePassword()">
+              <i class="bi bi-lock"></i> Update Password
+            </button>
+          </div>
+        </div>
+
+        <!-- Account settings toggles -->
+        <div class="card">
+          <div class="card-head">
+            <h6><i class="bi bi-toggles" style="color:var(--amber);"></i> Account Preferences</h6>
+          </div>
+          <div class="card-body">
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-label">Email Notifications</div>
+                <div class="toggle-desc">Receive alerts for new applications.</div>
+              </div>
+              <input type="checkbox" checked
+                     style="width:38px;height:20px;cursor:pointer;accent-color:var(--primary);"
+                     onchange="toast(this.checked?'Email notifications ON':'Email notifications OFF','info')"/>
+            </div>
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-label">Application Auto-Reply</div>
+                <div class="toggle-desc">Send acknowledgement to applicants.</div>
+              </div>
+              <input type="checkbox"
+                     style="width:38px;height:20px;cursor:pointer;accent-color:var(--primary);"
+                     onchange="toast(this.checked?'Auto-reply enabled':'Auto-reply disabled','info')"/>
+            </div>
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-label">Show Company in Search</div>
+                <div class="toggle-desc">Make your company visible to job seekers.</div>
+              </div>
+              <input type="checkbox" checked
+                     style="width:38px;height:20px;cursor:pointer;accent-color:var(--primary);"
+                     onchange="toast(this.checked?'Company visible':'Company hidden','info')"/>
+            </div>
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-label">Two-Factor Authentication</div>
+                <div class="toggle-desc">Extra security for your account.</div>
+              </div>
+              <input type="checkbox"
+                     style="width:38px;height:20px;cursor:pointer;accent-color:var(--primary);"
+                     onchange="toast(this.checked?'2FA enabled':'2FA disabled','info')"/>
+            </div>
+            <div style="margin-top:14px;">
+              <button class="btn-primary" onclick="toast('Preferences saved!', 'success')">
+                <i class="bi bi-check-lg"></i> Save Preferences
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Danger zone: delete account -->
+        <div class="card" style="grid-column:1/-1;border-color:#fecaca;">
+          <div class="card-head" style="background:#fef2f2;">
+            <h6 style="color:var(--red);">
+              <i class="bi bi-exclamation-triangle"></i> Danger Zone
+            </h6>
+          </div>
+          <div class="card-body" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:13px;font-weight:600;color:var(--text);">Delete Employer Account</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">
+                This will permanently remove all your job posts, applications, and data.
+              </div>
+            </div>
+            <button class="btn-act ba-red" style="font-size:12px;padding:7px 14px;"
+                    onclick="confirmAction('Delete Account','This will permanently delete your account and all data. Are you absolutely sure?',()=>toast('Account deletion requested. Admin will contact you.','warning'), true)">
+              <i class="bi bi-trash"></i> Delete Account
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- end .main -->
+
+
+  <!--=======================================================
+      JAVASCRIPT — All logic with comments
+  =======================================================-->
+  <script src="/JavaScript/Employer/Employer.js"></script>
+</body>
+</html>
+ 

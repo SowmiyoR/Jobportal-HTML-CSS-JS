@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Admin Panel – Job Portal</title>
+<link rel="icon" href="/Assets/BrandLogo.png" type="image/x-icon">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="/CSS/Admin/Admin.css">
+</head>
+<body>
+
+<div class="toast-container-custom" id="toastContainer"></div>
+<div class="mob-overlay" id="mobOverlay" onclick="closeMobSidebar()"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sb-brand">
+    <div class="sb-brand-icon"><a href="/Pages/Admin/Admin.html"><img src="/Assets/BrandLogo.png" height="41" width="45" alt=""></a></div>
+    <div class="sb-brand-text">
+      <div class="logo" style="padding-left: 10px;"> JobPortal</div>
+      <div class="tag" style="padding-left: 10px;">Admin Panel</div>
+    </div>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-section-label">Main</div>
+    <button class="sb-link active" onclick="gotoPage('dashboard',this)"><img src="/Assets/Admin/dashboard.png" width="20" alt=""></i><span class="sb-label">Dashboard</span></button>
+    <div class="sb-section-label">Management</div>
+    <button class="sb-link" onclick="gotoPage('users',this)"><img src="/Assets/Admin/profi.png" width="20" alt=""><span class="sb-label">Manage Users</span><span class="sb-badge">12</span></button>
+    <button class="sb-link" onclick="gotoPage('employers',this)"><img src="/Assets/Admin/users.png" width="20" alt=""><span class="sb-label">Manage Employers</span><span class="sb-badge">5</span></button>
+    <button class="sb-link" onclick="gotoPage('companies',this)"><img src="/Assets/Admin/company.png" width="20" alt=""><span class="sb-label">Manage Companies</span></button>
+    <button class="sb-link" onclick="gotoPage('jobs',this)"><img src="/Assets/Admin/jobs.png" width="20" alt=""><span class="sb-label">Manage Jobs</span></button>
+    <button class="sb-link" onclick="gotoPage('skills',this)"><img src="/Assets/Admin/skill.png" width="20" alt=""><span class="sb-label">Manage Skills</span></button>
+    <button class="sb-link" onclick="gotoPage('categories',this)"><img src="/Assets/Admin/categories.png" width="20" alt=""><span class="sb-label">Manage Categories</span></button>
+    <button class="sb-link" onclick="gotoPage('applications',this)"><img src="/Assets/Admin/applications.png" width="20" alt=""><span class="sb-label">Manage Applications</span></button>
+    <div class="sb-section-label">System</div>
+    <button class="sb-link" onclick="gotoPage('notifications',this)"><img src="/Assets/Admin/notifi.png" width="20" alt=""><span class="sb-label">Notifications</span><span class="sb-badge">3</span></button>
+    <button class="sb-link" onclick="gotoPage('reports',this)"><img src="/Assets/Admin/reports.png" width="20" alt=""><span class="sb-label">Reports</span></button>
+    <button class="sb-link" onclick="gotoPage('settings',this)"><img src="/Assets/Admin/settings.png" width="20" alt=""><span class="sb-label">Settings</span></button>
+    <button class="sb-link logout" onclick="doLogout()"><img src="/Assets/Admin/logout.png" width="20" alt=""><span class="sb-label">Logout</span></button>
+  </nav>
+
+   <!-- Sidebar version footer -->
+  <div class="sb-footer">Admin Dashboard v1.0</div>
+</aside>
+
+<!-- TOPBAR -->
+<div class="topbar" id="topbar">
+  <div class="tb-left">
+    <button class="tb-btn" id="hamburger" onclick="toggleSidebar()"
+              style="border:none;background:none;font-size:20px;color:var(--text-sec);cursor:pointer;">
+        <i class="bi bi-list"></i>
+        </button>
+    <div>
+      <div class="tb-title" id="pgTitle">Dashboard</div>
+      <div class="tb-sub" id="pgSub">Welcome back, Sowmiya Priya</div>
+    </div>
+  </div>
+   <div class="tb-right">
+    <div style="position:relative;">
+      <button class="tb-icon-btn" onclick="toggleNotifDropdown(event)"><i class="bi bi-bell"></i><span class="tb-dot"></span></button>
+      <div class="notif-dropdown" id="notifDropdown">
+        <div class="nd-header"><h6><i class="bi bi-bell me-1"></i>Notifications</h6><a href="#" onclick="gotoPage('notifications',null)">View all</a></div>
+        <div class="nd-item unread"><div class="nd-icon" style="background:rgba(15,110,208,.1);"><i class="bi bi-briefcase" style="color:#0F6ED0;"></i></div><div><div class="nd-text">New job waiting approval</div><div class="nd-time">2 min ago</div></div></div>
+        <div class="nd-item unread"><div class="nd-icon" style="background:rgba(16,185,129,.1);"><i class="bi bi-building" style="color:#10b981;"></i></div><div><div class="nd-text">New employer registered</div><div class="nd-time">1 hr ago</div></div></div>
+        <div class="nd-item"><div class="nd-icon" style="background:rgba(245,158,11,.1);"><i class="bi bi-file-earmark-text" style="color:#f59e0b;"></i></div><div><div class="nd-text">Application submitted</div><div class="nd-time">3 hr ago</div></div></div>
+      </div>
+    </div>
+    <div class="avatar-wrap">
+      <button class="avatar-btn" onclick="toggleAvatarDropdown(event)">
+        <div class="avatar-img">SR</div>
+      </button>
+      <div class="avatar-dropdown" id="avatarDropdown">
+        <div class="ad-header"><div class="ad-name">Sowmiya Priya</div><div class="ad-role">System Administrator</div></div>
+        <button class="ad-item" onclick="openProfileModal()"><img src="/Assets/Admin/profi.png" width="20" alt=""> View Profile</button>
+        <button class="ad-item" onclick="gotoPage('settings',null);closeAllDropdowns()"><img src="/Assets/Admin/settings.png" width="20" alt=""> Settings</button>
+        <button class="ad-item danger" onclick="doLogout()"><img src="/Assets/Admin/logout.png" width="20" alt=""> Logout</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE MODAL -->
+<div class="profile-modal-overlay" id="profileModal" onclick="if(event.target===this)closeProfileModal()">
+  <div class="profile-modal-box">
+    <button class="cmodal-close" style="position:absolute;top:.8rem;right:.9rem;" onclick="closeProfileModal()"><i class="bi bi-x-lg"></i></button>
+    <div style="text-align:center;margin-bottom:1.2rem;">
+      <div class="profile-avatar-big">SR</div>
+      <h5 style="font-family:'Poppins', sans-serif;font-size:1.05rem;font-weight:800;margin-bottom:.2rem;">Sowmiya Priya</h5>
+      <span class="badge b-admin">System Administrator</span>
+    </div>
+      <div style="background-color:#f8fafc; border-radius:10px; padding:1rem 1.2rem;">
+      <div class="detail-row"><span class="detail-label">Full Name</span><span class="detail-val">Sowmiya Priya</span></div>
+      <div class="detail-row"><span class="detail-label">Email</span><span class="detail-val">sowmi01gokz@gmail.com</span></div>
+      <div class="detail-row"><span class="detail-label">Role</span><span class="detail-val"><span class="badge b-admin">Admin</span></span></div>
+      <div class="detail-row"><span class="detail-label">Phone</span><span class="detail-val">+91 9876543210</span></div>
+      <div class="detail-row" style="margin-bottom:0"><span class="detail-label">Status</span><span class="detail-val"><span class="badge b-active">Active</span></span></div>
+    </div>
+    <div style="display:flex;gap:.75rem;margin-top:1.2rem;">
+      <button class="btn-primary" style="flex:1;" onclick="gotoPage('settings',null);closeProfileModal()"><i class="bi bi-pencil me-1"></i>Edit Profile</button>
+      <button class="btn-secondary" style="flex:1;" onclick="closeProfileModal()"><i class="bi bi-x me-1"></i>Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ DYNAMIC MODAL (shared) ══ -->
+<div class="cmodal-overlay" id="dynModal" onclick="if(event.target===this)closeDynModal()">
+  <div class="cmodal-box" id="dynModalBox">
+    <div class="cmodal-header">
+      <h5 id="dynModalTitle">Modal</h5>
+      <button class="cmodal-close" onclick="closeDynModal()"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="cmodal-body" id="dynModalBody"></div>
+    <div class="cmodal-footer" id="dynModalFooter"></div>
+  </div>
+</div>
+
+<!-- MAIN WRAP -->
+<div class="main-wrap" id="mainWrap">
+
+<!-- ═══ DASHBOARD ═══ -->
+<div class="page-content active" id="page-dashboard">
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-xl-2"><div class="stat-card"><div class="stat-icon-wrap" style="background:rgba(15,110,208,.1);"><i class="bi bi-people-fill" style="color:#0F6ED0;"></i></div><div><div class="stat-val">1,200</div><div class="stat-label">Total Users</div><div class="stat-trend trend-up"><i class="bi bi-arrow-up-short"></i>+8%</div></div></div></div>
+    <div class="col-6 col-xl-2"><div class="stat-card"><div class="stat-icon-wrap" style="background:rgba(16,185,129,.1);"><i class="bi bi-building-check" style="color:#10b981;"></i></div><div><div class="stat-val">450</div><div class="stat-label">Total Employers</div><div class="stat-trend trend-up"><i class="bi bi-arrow-up-short"></i>+12%</div></div></div></div>
+    <div class="col-6 col-xl-2"><div class="stat-card"><div class="stat-icon-wrap" style="background:rgba(139,92,246,.1);"><i class="bi bi-briefcase-fill" style="color:#8b5cf6;"></i></div><div><div class="stat-val">300</div><div class="stat-label">Active Jobs</div><div class="stat-trend trend-dn"><i class="bi bi-arrow-down-short"></i>-2%</div></div></div></div>
+    <div class="col-6 col-xl-2"><div class="stat-card"><div class="stat-icon-wrap" style="background:rgba(245,158,11,.1);"><i class="bi bi-file-earmark-check" style="color:#f59e0b;"></i></div><div><div class="stat-val">84</div><div class="stat-label">Applications</div><div class="stat-trend trend-up"><i class="bi bi-arrow-up-short"></i>+18%</div></div></div></div>
+    <div class="col-6 col-xl-2"><div class="stat-card"><div class="stat-icon-wrap" style="background:rgba(239,68,68,.1);"><i class="bi bi-hourglass-split" style="color:#ef4444;"></i></div><div><div class="stat-val">17</div><div class="stat-label">PendingApproval</div><div class="stat-trend trend-dn"><i class="bi bi-arrow-down-short"></i>-3</div></div></div></div>
+    <div class="col-6 col-xl-2"><div class="stat-card"><div class="stat-icon-wrap" style="background:rgba(6,182,212,.1);"><i class="bi bi-trophy-fill" style="color:#06b6d4;"></i></div><div><div class="stat-val">15K+</div><div class="stat-label">Placements</div><div class="stat-trend trend-up"><i class="bi bi-arrow-up-short"></i>+22%</div></div></div></div>
+  </div>
+  <div class="row g-3 mb-3">
+    <div class="col-lg-8"><div class="sec-card"><div class="sec-head"><h6><i class="bi bi-graph-up me-2" style="color:#0F6ED0;"></i>Application Trends</h6><select style="font-size:.78rem;border:1.5px solid #e2e8f0;border-radius:6px;padding:.22rem .6rem;color:#475569;background:#fff;"><option>2025</option><option>2024</option></select></div><div class="sec-body"><div class="chart-wrap" style="height:240px;"><canvas id="dashLine"></canvas></div></div></div></div>
+    <div class="col-lg-4"><div class="sec-card h-100"><div class="sec-head"><h6><i class="bi bi-pie-chart me-2" style="color:#10b981;"></i>User Distribution</h6></div><div class="sec-body d-flex align-items-center justify-content-center" style="min-height:240px;"><canvas id="dashPie" style="max-width:210px;max-height:210px;"></canvas></div></div></div>
+  </div>
+  <div class="row g-3">
+    <div class="col-lg-8"><div class="sec-card"><div class="sec-head"><h6><i class="bi bi-bar-chart me-2" style="color:#8b5cf6;"></i>Jobs by Category</h6></div><div class="sec-body"><div class="chart-wrap" style="height:220px;"><canvas id="dashBar"></canvas></div></div></div></div>
+    <div class="col-lg-4"><div class="sec-card h-100"><div class="sec-head"><h6><i class="bi bi-activity me-2" style="color:#f59e0b;"></i>Live Activity Feed</h6></div><div class="sec-body" style="padding:.5rem 1.1rem;">
+      <div class="act-item"><div class="act-dot" style="background:#10b981;"></div><div><div class="act-text">New user registered — Gokz</div><div class="act-time">2 min ago</div></div></div>
+      <div class="act-item"><div class="act-dot" style="background:#0F6ED0;"></div><div><div class="act-text">Employer posted a job — Zoho Corp</div><div class="act-time">14 min ago</div></div></div>
+      <div class="act-item"><div class="act-dot" style="background:#8b5cf6;"></div><div><div class="act-text">Job approved by admin — UI Designer</div><div class="act-time">1 hr ago</div></div></div>
+      <div class="act-item"><div class="act-dot" style="background:#f59e0b;"></div><div><div class="act-text">Application submitted — Vasanth</div><div class="act-time">2 hr ago</div></div></div>
+      <div class="act-item"><div class="act-dot" style="background:#ef4444;"></div><div><div class="act-text">User blocked — spam detected #442</div><div class="act-time">3 hr ago</div></div></div>
+      <div class="act-item" style="border-bottom:none;"><div class="act-dot" style="background:#06b6d4;"></div><div><div class="act-text">New employer registered — TCS</div><div class="act-time">5 hr ago</div></div></div>
+    </div></div></div>
+  </div>
+</div>
+
+<!-- ═══ MANAGE USERS ═══ -->
+<div class="page-content" id="page-users">
+  <div class="fbar">
+    <input type="text" id="userSearch" placeholder="🔍  Search name, email, ID…"/>
+    <select id="userRoleFilter"><option value="">All Roles</option><option>Job Seeker</option><option>Employer</option><option>Admin</option></select>
+    <select id="userStatusFilter"><option value="">All Status</option><option>Active</option><option>Blocked</option></select>
+    <button class="btn-primary btn-sm" onclick="exportCSV('users')"><i class="bi bi-download me-1"></i>Export</button>
+    <button class="btn-outline btn-sm" onclick="openAddUserModal()"><i class="bi bi-plus me-1"></i>Add User</button>
+  </div>
+  <div class="sec-card">
+    <div class="sec-head"><h6><i class="bi bi-people me-2"></i>All Users <span style="font-weight:400;color:#94a3b8;font-size:.75rem;">(1,200 total)</span></h6></div>
+    <div class="table-wrap"><table class="admin-table"><thead><tr><th>Avatar</th><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Joined</th><th>Actions</th></tr></thead><tbody id="usersTbody"><tr><td colspan="7" style="text-align:center;padding:2rem;color:#94a3b8;">Loading…</td></tr></tbody></table></div>
+    <div style="padding:.85rem 1.3rem;border-top:1.5px solid #f1f5f9;display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:#94a3b8;"><span id="usersCount">Showing 7 of 1,200</span><div class="pgn"><button class="pgn-btn">‹</button><button class="pgn-btn active">1</button><button class="pgn-btn">2</button><button class="pgn-btn">3</button><button class="pgn-btn">›</button></div></div>
+  </div>
+</div>
+
+<!-- ═══ MANAGE EMPLOYERS ═══ -->
+<div class="page-content" id="page-employers">
+  <div class="fbar">
+    <input type="text" id="empSearch" placeholder="🔍  Search company, email…"/>
+    <select id="empStatusFilter"><option value="">All Status</option><option>Pending</option><option>Verified</option><option>Blocked</option></select>
+    <button class="btn-outline btn-sm" onclick="openAddEmployerModal()"><i class="bi bi-plus me-1"></i>Add Employer</button>
+  </div>
+  <div class="sec-card">
+    <div class="sec-head"><h6><i class="bi bi-building me-2"></i>Registered Employers <span style="font-weight:400;color:#94a3b8;font-size:.75rem;">(450 total)</span></h6></div>
+    <div class="table-wrap"><table class="admin-table"><thead><tr><th>Company</th><th>Contact</th><th>Email</th><th>Jobs Posted</th><th>Status</th><th>Actions</th></tr></thead><tbody id="employersTbody"></tbody></table></div>
+  </div>
+</div>
+
+<!-- ═══ MANAGE COMPANIES ═══ -->
+<div class="page-content" id="page-companies">
+  <div class="fbar">
+    <input type="text" id="compSearch" placeholder="🔍  Search company…"/>
+    <button class="btn-outline btn-sm" onclick="openAddCompanyModal()"><i class="bi bi-plus me-1"></i>Add Company</button>
+  </div>
+  <div class="sec-card">
+    <div class="sec-head"><h6><i class="bi bi-buildings me-2"></i>All Companies</h6></div>
+    <div class="table-wrap"><table class="admin-table"><thead><tr><th>Company</th><th>Industry</th><th>Location</th><th>Employees</th><th>Status</th><th>Actions</th></tr></thead><tbody id="companiesTbody"></tbody></table></div>
+  </div>
+</div>
+
+<!-- ═══ MANAGE JOBS ═══ -->
+<div class="page-content" id="page-jobs">
+  <div class="fbar">
+    <input type="text" id="jobSearch" placeholder="🔍  Search title, company…"/>
+    <select id="jobStatusFilter"><option value="">All Status</option><option>Active</option><option>Pending</option><option>Inactive</option><option>Flagged</option></select>
+    <select id="jobCatFilter"><option value="">All Categories</option><option>Engineering</option><option>Design</option><option>Data</option><option>HR</option><option>Marketing</option><option>Operations</option></select>
+    <button class="btn-outline btn-sm" onclick="openAddJobModal()"><i class="bi bi-plus me-1"></i>Post Job</button>
+  </div>
+  <div class="sec-card">
+    <div class="sec-head"><h6><i class="bi bi-briefcase me-2"></i>All Job Listings <span style="font-weight:400;color:#94a3b8;font-size:.75rem;">(300 jobs)</span></h6></div>
+    <div class="table-wrap"><table class="admin-table"><thead><tr><th>Job Title</th><th>Company</th><th>Category</th><th>Status</th><th>Posted Date</th><th>Actions</th></tr></thead><tbody id="jobsTbody"></tbody></table></div>
+  </div>
+</div>
+
+<!-- ═══ MANAGE SKILLS ═══ -->
+<div class="page-content" id="page-skills">
+  <div class="row g-3">
+    <div class="col-lg-4">
+      <div class="sec-card">
+        <div class="sec-head"><h6><i class="bi bi-plus-circle me-2" style="color:#0F6ED0;"></i>Add New Skill</h6></div>
+        <div class="sec-body">
+          <div class="af">
+            <label>Skill Name <span style="color:red;">*</span></label>
+            <input type="text" id="skillNameInput" placeholder="e.g. React.js, Python…"/>
+            <div class="invalid-feedback">Skill name is required.</div>
+            <label>Category <span style="color:red;">*</span></label>
+            <select id="skillCatInput"><option value="">Select category…</option><option>Programming</option><option>Design</option><option>Marketing</option><option>Data Science</option><option>Management</option><option>Other</option></select>
+            <div class="invalid-feedback">Category is required.</div>
+            <button class="btn-primary" style="width:100%;" onclick="addSkill()"><i class="bi bi-plus me-1"></i>Add Skill</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-8">
+      <div class="sec-card">
+        <div class="sec-head"><h6><i class="bi bi-tags me-2"></i>Skill Tag Cloud</h6><input type="text" id="skillFilterInput" placeholder="Filter skills…" style="font-size:.8rem;border:1.5px solid #e2e8f0;border-radius:6px;padding:.28rem .7rem;color:#475569;outline:none;min-width:160px;"/></div>
+        <div class="sec-body"><div id="skillsWrap"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MANAGE CATEGORIES ═══ -->
+<div class="page-content" id="page-categories">
+  <div class="row g-3">
+    <div class="col-lg-4">
+      <div class="sec-card">
+        <div class="sec-head"><h6><i class="bi bi-plus-circle me-2" style="color:#0F6ED0;"></i>Add Category</h6></div>
+        <div class="sec-body">
+          <div class="af">
+            <label>Category Name <span style="color:red;">*</span></label>
+            <input type="text" id="catNameInput" placeholder="e.g. Engineering…"/>
+            <div class="invalid-feedback">Category name is required.</div>
+            <label>Icon (emoji)</label>
+            <input type="text" id="catIconInput" placeholder="e.g. 💻"/>
+            <button class="btn-primary" style="width:100%;" onclick="addCategory()"><i class="bi bi-plus me-1"></i>Add Category</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-8">
+      <div class="sec-card">
+        <div class="sec-head"><h6><i class="bi bi-grid me-2"></i>All Categories</h6></div>
+        <div class="table-wrap"><table class="admin-table"><thead><tr><th>#</th><th>Icon</th><th>Category Name</th><th>Jobs Count</th><th>Actions</th></tr></thead><tbody id="catTbody"></tbody></table></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ APPLICATIONS ═══ -->
+<div class="page-content" id="page-applications">
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-md-3"><div class="stat-card"><div class="stat-icon-wrap" style="background:rgba(15,110,208,.1);"><i class="bi bi-file-earmark-text" style="color:#0F6ED0;"></i></div><div><div class="stat-val">980</div><div class="stat-label">Total Applications</div></div></div></div>
+    <div class="col-6 col-md-3"><div class="stat-card"><div class="stat-icon-wrap" style="background:rgba(245,158,11,.1);"><i class="bi bi-hourglass-split" style="color:#f59e0b;"></i></div><div><div class="stat-val">450</div><div class="stat-label">Pending Review</div></div></div></div>
+    <div class="col-6 col-md-3"><div class="stat-card"><div class="stat-icon-wrap" style="background:rgba(16,185,129,.1);"><i class="bi bi-calendar-check" style="color:#10b981;"></i></div><div><div class="stat-val">342</div><div class="stat-label">Interview Scheduled</div></div></div></div>
+    <div class="col-6 col-md-3"><div class="stat-card"><div class="stat-icon-wrap" style="background:rgba(239,68,68,.1);"><i class="bi bi-flag-fill" style="color:#ef4444;"></i></div><div><div class="stat-val">12</div><div class="stat-label">Spam / Flagged</div></div></div></div>
+  </div>
+  <div class="fbar">
+    <input type="text" id="appSearch" placeholder="🔍  Search candidate, job…"/>
+    <select id="appStatusFilter"><option value="">All Status</option><option>Under Review</option><option>Interview</option><option>Approved</option><option>Rejected</option><option>Spam</option></select>
+  </div>
+  <div class="sec-card">
+    <div class="sec-head"><h6><i class="bi bi-file-earmark-text me-2"></i>All Applications</h6></div>
+    <div class="table-wrap"><table class="admin-table"><thead><tr><th>Candidate</th><th>Job</th><th>Employer</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="appsTbody"></tbody></table></div>
+  </div>
+</div>
+
+<!-- ═══ NOTIFICATIONS ═══ -->
+<div class="page-content" id="page-notifications">
+  <div class="row g-3">
+    <div class="col-lg-5">
+      <div class="sec-card">
+        <div class="sec-head"><h6><i class="bi bi-send me-2" style="color:#0F6ED0;"></i>Send Notification</h6></div>
+        <div class="sec-body">
+          <div class="af">
+            <label>Title <span style="color:red;">*</span></label>
+            <input type="text" id="notifTitle" placeholder="Notification title…"/>
+            <div class="invalid-feedback">Title is required.</div>
+            <label>Message <span style="color:red;">*</span></label>
+            <textarea id="notifMsg" rows="4" placeholder="Write your message here…"></textarea>
+            <div class="invalid-feedback">Message is required.</div>
+            <label>Target Audience <span style="color:red;">*</span></label>
+            <select id="notifTarget"><option value="">Select audience…</option><option>All Users</option><option>Job Seekers</option><option>Employers</option><option>Admins</option></select>
+            <div class="invalid-feedback">Please select a target audience.</div>
+            <button class="btn-primary" style="width:100%;" onclick="sendNotification()"><i class="bi bi-send me-1"></i>Send Notification</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-7">
+      <div class="sec-card">
+        <div class="sec-head"><h6><i class="bi bi-inbox me-2"></i>Notification Inbox</h6><button class="btn-secondary btn-sm" onclick="markAllNotifRead()"><i class="bi bi-check2-all me-1"></i>Mark all read</button></div>
+        <div class="table-wrap"><table class="admin-table"><thead><tr><th>Title</th><th>Sent To</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="notifTbody"></tbody></table></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ REPORTS ═══ -->
+<div class="page-content" id="page-reports">
+  <div style="display:flex;justify-content:flex-end;margin-bottom:1rem;">
+    <button class="btn-primary" onclick="exportCSV('report')"><i class="bi bi-download me-1"></i>Export CSV</button>
+  </div>
+  <div class="row g-3 mb-3">
+    <div class="col-lg-8"><div class="sec-card"><div class="sec-head"><h6><i class="bi bi-bar-chart me-2" style="color:#0F6ED0;"></i>Jobs by Category</h6></div><div class="sec-body"><div class="chart-wrap" style="height:250px;"><canvas id="rptBar"></canvas></div></div></div></div>
+    <div class="col-lg-4"><div class="sec-card h-100"><div class="sec-head"><h6><i class="bi bi-pie-chart me-2" style="color:#10b981;"></i>User Types</h6></div><div class="sec-body d-flex align-items-center justify-content-center" style="min-height:240px;"><canvas id="rptPie" style="max-width:210px;max-height:210px;"></canvas></div></div></div>
+  </div>
+  <div class="sec-card"><div class="sec-head"><h6><i class="bi bi-graph-up me-2" style="color:#06b6d4;"></i>Monthly Applications</h6></div><div class="sec-body"><div class="chart-wrap" style="height:230px;"><canvas id="rptLine"></canvas></div></div></div>
+</div>
+
+<!-- ═══ SETTINGS ═══ --> 
+<div class="page-content" id="page-settings">
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="sec-card">
+        <div class="sec-head"><h6><i class="bi bi-person me-2" style="color:#0F6ED0;"></i>Profile Settings</h6></div>
+        <div class="sec-body">
+          <div style="text-align:center;margin-bottom:1.2rem;"><div class="profile-avatar-big" style="margin:0 auto .75rem;">SR</div><button class="btn-secondary btn-sm"><i class="bi bi-camera me-1"></i>Change Photo</button></div>
+          <div class="af">
+            <label>Full Name <span style="color:red;">*</span></label><input type="text" id="settName" value="Sowmiya Priya"/><div class="invalid-feedback">Name is required.</div>
+            <label>Email Address <span style="color:red;">*</span></label><input type="email" id="settEmail" value="sowmi01gokz@gmail.com"/><div class="invalid-feedback">Valid email is required.</div>
+            <label>Phone</label><input type="tel" id="settPhone" value="+91 9876543210"/>
+            <button class="btn-primary" onclick="saveProfile()">Save Profile</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="sec-card">
+        <div class="sec-head"><h6><i class="bi bi-shield-lock me-2" style="color:#10b981;"></i>Security</h6></div>
+        <div class="sec-body">
+          <div class="af">
+            <label>Current Password <span style="color:red;">*</span></label><input type="password" id="settCurPwd" placeholder="••••••••"/><div class="invalid-feedback">Current password is required.</div>
+            <label>New Password <span style="color:red;">*</span></label><input type="password" id="settNewPwd" placeholder="Min 6 characters"/><div class="invalid-feedback">Minimum 6 characters required.</div>
+            <label>Confirm Password <span style="color:red;">*</span></label><input type="password" id="settCfmPwd" placeholder="Re-enter new password"/><div class="invalid-feedback">Passwords do not match.</div>
+            <button class="btn-primary" onclick="changePassword()">Change Password</button>
+          </div>
+          <hr style="margin:1.2rem 0;border-color:#f1f5f9;"/>
+          <div class="t-row"><div><div class="t-label">Two-Factor Authentication</div><div class="t-desc">Add an extra layer of security.</div></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" style="width:2.4rem;height:1.25rem;cursor:pointer;"/></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="sec-card">
+        <div class="sec-head"><h6><i class="bi bi-sliders me-2" style="color:#f59e0b;"></i>Site Settings</h6></div>
+        <div class="sec-body">
+          <div class="af">
+            <label>Site Name</label><input type="text" id="siteName" value="Job Portal"/>
+            <label>Support Email</label><input type="email" id="siteEmail" value="support@jobportal.com"/>
+            <label>Contact Number</label><input type="tel" value="+91 9876543210"/>
+            <label>Max Jobs per Employer</label><input type="number" value="50"/>
+            <button class="btn-primary" onclick="saveSiteSettings()">Save Settings</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="sec-card">
+        <div class="sec-head"><h6><i class="bi bi-toggles me-2" style="color:#8b5cf6;"></i>System Toggles</h6></div>
+        <div class="sec-body">
+          <div class="t-row"><div><div class="t-label">Enable Job Approvals</div><div class="t-desc">All jobs must be approved before going live.</div></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" checked style="width:2.4rem;height:1.25rem;cursor:pointer;" onchange="toast(this.checked?'Job approvals enabled.':'Job approvals disabled.',this.checked?'success':'warning')"/></div></div>
+          <div class="t-row"><div><div class="t-label">Enable Employer Verification</div><div class="t-desc">Employers must be verified before posting.</div></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" checked style="width:2.4rem;height:1.25rem;cursor:pointer;" onchange="toast(this.checked?'Employer verification enabled.':'Employer verification disabled.',this.checked?'success':'warning')"/></div></div>
+          <div class="t-row"><div><div class="t-label">Allow Job Posting</div><div class="t-desc">Allow verified employers to post new jobs.</div></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" checked style="width:2.4rem;height:1.25rem;cursor:pointer;" onchange="toast(this.checked?'Job posting enabled.':'Job posting disabled.',this.checked?'success':'warning')"/></div></div>
+          <div class="t-row"><div><div class="t-label">Allow User Registration</div><div class="t-desc">Allow new users to create accounts.</div></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" checked style="width:2.4rem;height:1.25rem;cursor:pointer;" onchange="toast(this.checked?'User registration enabled.':'User registration disabled.',this.checked?'success':'warning')"/></div></div>
+          <div class="t-row"><div><div class="t-label">Auto Approve Jobs</div><div class="t-desc">Skip manual review for trusted employers.</div></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" style="width:2.4rem;height:1.25rem;cursor:pointer;" onchange="toast(this.checked?'Auto-approve enabled.':'Auto-approve disabled.',this.checked?'info':'warning')"/></div></div>
+          <div class="t-row"><div><div class="t-label">Maintenance Mode</div><div class="t-desc">Take site offline for maintenance.</div></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" style="width:2.4rem;height:1.25rem;cursor:pointer;" onchange="toast(this.checked?'⚠ Maintenance mode ON — site is offline for users.':'Maintenance mode OFF — site is live.',this.checked?'warning':'success')"/></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end main-wrap -->
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/JavaScript/Admin/Admin.js"></script>
+</body>
+</html>
+ 

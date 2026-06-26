@@ -1,0 +1,44 @@
+/* ================= FORGOT PASSWORD PAGE ================= */
+body{
+    font-family: 'Poppins', sans-serif;
+}
+.forgot-section {
+    min-height: 95vh;
+    background: linear-gradient(to right, #eaf0fb, #d8e4f2);
+    padding: 40px 0;
+}
+
+.card {
+    border-radius: 20px;
+}
+
+.form-control {
+    height: 45px;
+}
+
+.input-group-text {
+    background-color: #f8f9fa;
+    border-right: none;
+}
+
+.form-control:focus {
+    box-shadow: none;
+    border-color: #0F6ED0;
+}
+
+.btn-primary {
+    background-color: #0F6ED0;
+    border-color: #0F6ED0;
+    height: 45px;
+    border-radius: 8px;
+}
+
+.btn-primary:hover {
+    background-color: #095bb0;
+}
+
+@media (max-width: 576px) {
+    .forgot-section {
+        padding: 20px;
+    }
+}

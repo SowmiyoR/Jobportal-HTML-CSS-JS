@@ -1,0 +1,117 @@
+{
+  "contacts": [
+    {
+      "name": "",
+      "phone": "",
+      "email": "",
+      "message": "",
+      "id": "VLj80tdhU_Q"
+    },
+    {
+      "name": "Priya",
+      "phone": "7894561230",
+      "email": "priya@gmail.com",
+      "message": "Helo i need to apply for job",
+      "id": "JN8nAycvqfw"
+    },
+    {
+      "name": "Priya",
+      "phone": "7894651230",
+      "email": "sowmi@gmail.com",
+      "message": "Helo",
+      "id": "yvD8knA61fw"
+    },
+    {
+      "name": "Priya",
+      "phone": "7894651325",
+      "email": "priya@gmail.com",
+      "message": "eroor",
+      "id": "aqdpP-aVwlg"
+    },
+    {
+      "name": "Priya",
+      "phone": "7894651230",
+      "email": "sowmi@gmail.com",
+      "message": "roy",
+      "id": "CapfRTKzuHU"
+    },
+    {
+      "name": "Priya",
+      "phone": "7894651320",
+      "email": "sr@gmail.com",
+      "message": "5552",
+      "id": "9p0ECxlKi_Y"
+    },
+    {
+      "name": "Priya",
+      "phone": "7894651320",
+      "email": "sowmi@gmail.com",
+      "message": "dsk",
+      "id": "9_Oj5aBPpO8"
+    },
+    {
+      "name": "sowm",
+      "phone": "7986465232",
+      "email": "sowmi@gmail.com",
+      "message": "Gelowcf",
+      "id": "RYMsI3rakgw"
+    },
+    {
+      "name": "Roy",
+      "phone": "7894651320",
+      "email": "sr@gmail.com",
+      "message": "Sowmi",
+      "id": "3wVslTHdm0Y"
+    },
+    {
+      "name": "Priya",
+      "phone": "7894651320",
+      "email": "sowmi@gmail.com",
+      "message": "Good Morning",
+      "id": "3yylbEWI0jw"
+    },
+    {
+      "name": "Priya",
+      "phone": "7894561239",
+      "email": "sowmi@gmail.com",
+      "message": "Helo",
+      "id": "4r63zg3dZUM"
+    },
+    {
+      "name": "Priya",
+      "phone": "7894561239",
+      "email": "sowmi@gmail.com",
+      "message": "Helo",
+      "id": "KCUl8-jg4H8"
+    },
+    {
+      "name": "Sow",
+      "phone": "7894561230",
+      "email": "Sowm@gmail.com",
+      "message": "Hloe",
+      "id": "7QnFh8tRMuQ"
+    },
+    {
+      "name": "Sow",
+      "phone": "7894563210",
+      "email": "Sow@gmail.com",
+      "message": "Gloe",
+      "id": "3UHkCY4WT30"
+    },
+    {
+      "name": "Priya",
+      "phone": "7894561239",
+      "email": "sowmi@gmail.com",
+      "message": "Welcome",
+      "id": "tzYq6IXeuj4"
+    },
+    {
+      "name": "Priya",
+      "phone": "7894561239",
+      "email": "sowmi@gmail.com",
+      "message": "Gelo",
+      "id": "_Xhq_eqB9Pw"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

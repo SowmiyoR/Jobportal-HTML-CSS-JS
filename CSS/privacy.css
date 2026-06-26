@@ -1,0 +1,27 @@
+/* ================= PRIVACY PAGE ================= */
+body{
+    font-family: 'Poppins', sans-serif;
+}
+.privacy-hero {
+    background: linear-gradient(to right, #eaf0fb, #d8e4f2);
+}
+
+.privacy-content h5 {
+    color: #0F6ED0;
+}
+
+.privacy-content p,
+.privacy-content li {
+    color: #555;
+    line-height: 1.7;
+}
+
+.privacy-content ul {
+    padding-left: 20px;
+}
+
+@media (max-width: 576px) {
+    .privacy-content {
+        padding: 20px;
+    }
+}

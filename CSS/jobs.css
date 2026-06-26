@@ -1,0 +1,227 @@
+/* ================= HERO SECTION ================= */
+body{
+    font-family: 'Poppins', sans-serif;
+    
+}
+.jobs-hero {
+    background:linear-gradient(#83a3df, #ffffff)
+}
+
+.jobs-hero h1 {
+    font-size: 2.5rem;
+    color: #0858ba;
+}
+
+.jobs-hero p {
+    font-size: 1.1rem;
+}
+
+/* ================= JOB CARD ================= */
+.job-list-card {
+    background-color: #ffffff;
+    border-radius: 14px;
+    transition: all 0.3s ease;
+}
+
+.job-list-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.job-list-card h5 {
+    color: #212529;
+}
+
+.job-meta span {
+    font-size: 14px;
+    color: #6c757d;
+}
+
+.job-meta i {
+    margin-right: 5px;
+    color: #0d6efd;
+}
+
+/* ================= SKILL BADGES ================= */
+.skill-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    background-color: #f1f3f5;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-right: 5px;
+    margin-bottom: 5px;
+}
+
+.skill-badge i {
+    margin-right: 3px;
+}
+
+/* ================= COMPANY LOGO ================= */
+.company-logo-box {
+    background-color: #f8f9fa;
+    padding: 10px;
+    border-radius: 12px;
+    display: inline-block;
+    border: 1px solid #e9ecef;
+}
+
+.company-logo-box img {
+    max-width: 100%;
+}
+
+/* ================= BUTTONS ================= */
+.apply-btn {
+    font-weight: 500;
+    transition: 0.3s ease;
+}
+
+.apply-btn:hover {
+    transform: scale(1.05);
+}
+
+/* ================= PAGINATION ================= */
+.pagination .page-link {
+    color: #0d6efd;
+    border-radius: 6px;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+    color: #fff;
+}
+
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 991px) {
+
+    .job-meta {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .footer-top {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .footer-bottom-content {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .jobs-hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .job-list-card {
+        padding: 20px;
+    }
+
+    .apply-btn {
+        font-size: 14px;
+    }
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+/* Title */
+.sidebar h5 {
+    font-size: 19px;
+    color: #0d6efd;
+}
+
+/* Section labels */
+.sidebar label {
+    font-size: 15px;
+    color: #0d6efd;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.sidebar .form-select {
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.sidebar button {
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+/* ================= CHECKBOX GROUP ================= */
+.sidebar .mb-3 div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s ease;
+    font-size: 14px;
+    font-weight: 450;
+}
+
+/* Hover effect */
+.sidebar .mb-3 div:hover {
+    background-color: #f5f8ff;
+}
+
+/* ================= CHECKBOX STYLE ================= */
+.sidebar input[type="checkbox"] {
+    width: 12px;
+    height: 12px;
+    cursor: pointer;
+    accent-color: #0d6efd;
+}
+
+/* Checked highlight */
+.sidebar input[type="checkbox"]:checked + * {
+    font-weight: 500;
+    color: #0d6efd;
+}
+
+/* ================= CATEGORY TITLE ================= */
+.sidebar p {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 5px;
+}
+
+/* ================= SELECT DROPDOWN ================= */
+.sidebar select {
+    border-radius: 8px;
+    font-size: 10px;
+}
+
+/* ================= BUTTONS ================= */
+#applyFilter {
+    border-radius: 8px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+#applyFilter:hover {
+    background-color: #0b5ed7;
+}
+
+#clearFiltersBtn {
+    border-radius: 8px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+#clearFiltersBtn:hover {
+    background-color: #b0cffb;
+}
+
+/* Job details */

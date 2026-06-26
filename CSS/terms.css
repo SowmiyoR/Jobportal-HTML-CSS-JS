@@ -1,0 +1,27 @@
+/* ================= TERMS PAGE ================= */
+body{
+    font-family: 'Poppins', sans-serif;
+}
+.terms-hero {
+    background: linear-gradient(to right, #eaf0fb, #d8e4f2);
+}
+
+.terms-content h5 {
+    color: #0F6ED0;
+}
+
+.terms-content p,
+.terms-content li {
+    color: #555;
+    line-height: 1.7;
+}
+
+.terms-content ul {
+    padding-left: 20px;
+}
+
+@media (max-width: 576px) {
+    .terms-content {
+        padding: 20px;
+    }
+}

@@ -1,0 +1,43 @@
+/* ================= SITEMAP PAGE ================= */
+body{
+    font-family: 'Poppins', sans-serif;
+}
+.sitemap-hero {
+    background: linear-gradient(to right, #eaf0fb, #d8e4f2);
+}
+.sitemap-content{
+    text-align: center;
+}
+
+.sitemap-content h5 {
+    margin-bottom: 15px;
+}
+
+.sitemap-content a {
+    text-decoration: none;
+    color: #706e6e;
+    display: block;
+    margin-bottom: 8px;
+    transition: 0.3s ease;
+}
+
+.sitemap-content a:hover {
+    color: #0F6ED0;
+    padding-left: 5px;
+}
+.sitemap-content button {
+    color: #706e6e;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.sitemap-content button:hover {
+    color: #0F6ED0;
+    transform: translateX(5px);
+}
+
+@media (max-width: 576px) {
+    .sitemap-content {
+        padding: 20px;
+    }
+}

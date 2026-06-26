@@ -1,0 +1,32 @@
+/* CONTACT SECTION */
+body{
+    font-family: 'Poppins', sans-serif;
+}
+.contact-section {
+    background-color: #f8f9fb;
+    /* background:linear-gradient(#99b9f3, #ffffff); */
+}
+
+/* FORM BOX */
+.contact-form-box {
+    background-color: #cfe0f2;
+    border-radius: 12px;
+}
+
+/* FAQ */
+.faq-section {
+    background-color: #ffffff;
+}
+
+/* MAP */
+.map-section iframe {
+    display: block;
+}
+
+/* Responsive Fix */
+@media (max-width: 768px) {
+    .contact-form-box {
+        margin-top: 20px;
+    }
+}
+

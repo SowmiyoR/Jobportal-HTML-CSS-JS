@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Job Portal</title>
+    <link rel="icon" href="/Assets/BrandLogo.png" type="image/x-icon">
+    <link rel="stylesheet" href="/CSS/style.css">
+    <link rel="stylesheet" href="/CSS/about.css">
+    
+    <!-- Fonts -->
+     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+
+<body>
+<!-- Modals -->
+    <div id="login-component"></div>
+    <div id="signup-component"></div>
+    <div id="forgot-component"></div>
+
+<!-- Navigation bar -->
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg bg-light shadow-sm py-3 fixed-top">
+    <div class="container">
+        <div class="d-flex align-items-center w-100">
+            <!-- Logo -->
+            <a class="navbar-brand me-4" href="/index.html">
+                <img src="/Assets/BrandLogo.png" height="40" alt="">
+            </a>
+            <!-- Menu Links -->
+            <ul class="fw navbar-nav d-flex flex-row gap-4 mx-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Jobs.html">Jobs</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-primary active" href="/About.html">About Us</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Contact.html">Contact Us</a>
+                </li>
+            </ul>
+        </div>
+        <!-- Buttons -->
+        <div class="d-flex gap-3">
+            <!-- Login Button -->
+            <button type="button" class="btn btn-outline-primary px-4" data-bs-toggle="modal" data-bs-target="#loginModal">
+            Login
+            </button>
+            <!-- Sign Up Button -->
+            <button type="button" class="btn btn-primary px-4" data-bs-toggle="modal" data-bs-target="#signupModal">
+            Sign Up
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero section -->
+<section class="about-hero py-5">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <div class="col-lg-5 text-center mb-4 mb-lg-0">
+                <img src="/Assets/about.jpg" class="img-fluid rounded-4 shadow heros-img" alt="About Image">
+            </div>
+
+            <div class="col-lg-7 ps-lg-5">
+                <h6 class="text-primary fw-bold text-uppercase mb-2">Find. Apply. Succeed.</h6>
+                <h1 class=" fw-bold mb-3">Your Bridge to Professional Success</h1>
+                <p class=" text-muted mb-4">
+                    We connect talented professionals with trusted companies, 
+                    making hiring simple, transparent, and efficient. Our platform 
+                    is designed to empower seekers and employers alike.
+                </p>
+                <div class="d-flex gap-3">
+                    <a href="/Jobs.html" class="btn btn-primary btn-lg px-4" style="font-size: medium;">Browse Jobs</a>
+                    <a href="/Contact.html" class="btn btn-outline-primary btn-lg px-4" style="font-size: medium;">Contact Us</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Who We Are -->
+<section class="who-section py-5 bg-light">
+    <div class="container">
+        <div class="row align-items-center" id="row-who">
+
+            <div class="col-lg-6">
+                <h2 class="fw-bold mb-3">Who We Are</h2>
+            </div>
+            <div class="col-lg-6">
+                <p>
+                    Our Job Portal is a modern recruitment platform designed to bridge the gap 
+                    between job seekers and employers. We provide a seamless experience for 
+                    candidates to explore opportunities and for companies to discover the right talent. 
+                    Whether you are a fresher starting your career or an experienced professional 
+                    seeking growth, our platform helps you find the perfect match.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mission & Vision -->
+<section class="mission-section">
+    <div class="row mission-vision py-5" id="row-mission">
+    <div class="mission col-lg-6 mb-3">
+        <img src="/Assets/mission-statement (1).png" width="60" alt="">
+        <h2>OUR MISSION</h2>
+        <p>To simplify the hiring process by creating a trusted, user-friendly platform where job seekers and employers connect efficiently and confidently.</p>
+    </div>
+    <div class="vission col-lg-5 mb-3">
+        <img src="/Assets/vision.png" width="60" alt="">
+        <h2>OUR VISION</h2>
+        <p>To become a leading digital recruitment platform that empowers careers and transforms the way companies hire talent globally.</p>
+    </div>
+    </div>
+</section>
+
+<!-- Why choose us -->
+<section class="choose-section">
+    <div class="top-us">
+        <h2 class="fw-bold">WHY CHOOSE US?</h2>
+        <p>Your Success, Our Priority</p>
+    </div>
+    <div class="top-bottom">
+        <div class="row" id="row-choose" >
+            <div class="col-sm-2 choose-card">
+                <img src="/Assets/job-search.png" width="50" alt="">
+                <h5>Smart Job Search</h5>
+                <p>Find jobs that match your skills and preferences instantly.</p>
+            </div>
+            <div class="col-sm-2 choose-card">
+                <img src="/Assets/verify.png" width="50" alt="">
+                <h5>Verified Companies</h5>
+                <p>We ensure trusted and reliable employers on our platform.</p>
+            </div>
+            <div class="col-sm-2 choose-card">
+                <img src="/Assets/upload.png" width="50" alt="">
+                <h5>Easy Resume Upload</h5>
+                <p>Create and upload your resume in minutes.</p>
+            </div>
+            <div class="col-sm-2 choose-card">
+                <img src="/Assets/hiring.png" width="50" alt="">
+                <h5>Quick Hiring Process</h5>
+                <p>Connect with recruiters faster and get hired sooner.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Next Step -->
+<section class="next-section">
+    <div class="next-top">
+        <h2>Ready to Take the Next Step</h2>
+        <p>Join thousands of professionals who found their dream careers through our platform.</p>
+    </div>
+    <div class="next-button">
+        <button type="button" 
+                class="btn btn-primary" 
+                data-bs-toggle="modal" 
+                data-bs-target="#signupModal">
+                Create Account
+        </button>
+        <a href="/Jobs.html"><button class="btn btn-outline-primary">Explore Jobs</button></a>
+    </div>
+</section>
+
+<!-- Footer -->
+<div id="footer-component"></div>
+
+<!-- To Top Bar -->
+ <button id="backToTop" class="btn btn-primary">
+    <i class="bi bi-arrow-up"></i>
+</button>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/JavaScript/Script.js"></script>
+<script src="/JavaScript/about.js"></script>
+
+</body>
+</html>

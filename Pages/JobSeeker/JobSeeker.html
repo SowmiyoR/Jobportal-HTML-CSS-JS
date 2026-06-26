@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Job Seeker Dashboard – Job Portal</title>
+  <link rel="icon" href="/Assets/BrandLogo.png" type="image/x-icon">
+  <!-- Bootstrap Icons CDN -->
+   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet"/>
+  <!-- Chart.js CDN for analytics charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="/CSS/JobSeeker/JobSeeker.css">
+ 
+</head>
+<body>
+
+  <!-- =====================================================
+       TOAST CONTAINER — toasts appended here via JS
+  ===================================================== -->
+  <div id="toastBox"></div>
+
+  <!-- =====================================================
+       CONFIRM DIALOG — custom confirmation popup
+  ===================================================== -->
+  <div class="confirm-bg" id="confirmBg" onclick="if(event.target===this)closeConfirm()">
+    <div class="confirm-box">
+      <div class="icon" id="confirmIcon">⚠️</div>
+      <h5 id="confirmTitle">Are you sure?</h5>
+      <p  id="confirmMsg">This action cannot be undone.</p>
+      <div class="confirm-btns">
+        <button class="btn-secondary" onclick="closeConfirm()">Cancel</button>
+        <button class="btn-primary"   id="confirmBtn" onclick="confirmYes()">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       MOBILE OVERLAY — shown when sidebar is open on mobile
+  ===================================================== -->
+  <div class="mob-overlay" id="mobOverlay" onclick="closeSidebar()"></div>
+
+  <!-- =====================================================
+       APPLY NOW MODAL — shown when user clicks Apply
+  ===================================================== -->
+  <div class="modal-bg" id="applyModal" onclick="if(event.target===this)closeModal('applyModal')">
+    <div class="modal">
+      <div class="modal-header">
+        <h5><i class="bi bi-send" style="color:var(--primary);margin-right:6px;"></i>Apply for Job</h5>
+        <button class="modal-close" onclick="closeModal('applyModal')">✕</button>
+      </div>
+      <p class="sub" id="applyModalSub">Submit your application for this position.</p>
+
+      <!-- Resume selection -->
+      <div class="form-group">
+        <label>Select Resume<span class="text-danger">*</span></label>
+        <select id="applyResume" class="form-control">
+          <option value="">Choose a resume…</option>
+          <option>SeoAnalyst_Resume_2025.pdf</option>
+          <option>Gokz_CV.pdf</option>
+        </select>
+        <div class="field-error" id="applyResumeErr">Please select a resume.</div>
+      </div>
+
+      <!-- Cover letter -->
+      <div class="form-group">
+        <label>Cover Letter (Optional)</label>
+        <textarea id="applyCover" class="form-control" rows="4"
+                  placeholder="Write a short note about why you're a great fit…"></textarea>
+      </div>
+
+      <!-- Expected salary -->
+      <!-- <div class="form-group">
+        <label>Expected Salary (₹/month)</label>
+        <input type="text" id="applyExpSalary" class="form-control" placeholder="e.g. 45,000"/>
+      </div> -->
+
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('applyModal')">Cancel</button>
+        <button class="btn-primary" onclick="submitApplication()">
+          <i class="bi bi-send"></i> Submit Application
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       SIDEBAR NAVIGATION
+  ===================================================== -->
+  <aside class="sidebar" id="sidebar">
+
+    <!-- Brand -->
+    <div class="sb-brand">
+      <div class="sb-brand-icon"><a href="/Pages/JobSeeker/JobSeeker.html"><img src="/Assets/BrandLogo.png" width="45" alt=""></a></div>
+      <div>
+        <div class="sb-brand-name" style="padding-left: 10px;">JobPortal</div>
+        <div class="sb-brand-tag" style="padding-left: 10px;">Job Seeker</div>
+      </div>
+    </div>
+
+    <!-- User profile strip -->
+    <div class="sb-user">
+      <div class="sb-avatar" onclick="showPage('profile', null); closeDropdowns();">GP</div>
+      <div>
+        <div class="sb-user-name">Gokula Priya V</div>
+        <div class="sb-user-tag">SEO Analyst</div>
+      </div>
+    </div>
+
+    <!-- Navigation links -->
+    <nav>
+      <div class="sb-section">Main</div>
+      <button class="sb-link active" onclick="showPage('dashboard', this)">
+        <img src="/Assets/JobSeeker/speedometer (1).png" width="20" alt=""> Dashboard
+      </button>
+
+      <div class="sb-section">Jobs</div>
+      <button class="sb-link" onclick="showPage('browse', this)">
+        <img src="/Assets/JobSeeker/search-engine.png" width="20" alt=""> Browse Jobs
+      </button>
+      <button class="sb-link" onclick="showPage('saved', this)">
+        <img src="/Assets/JobSeeker/bookmark (1).png" width="20" alt=""> Saved Jobs
+        <span class="sb-count" id="savedCount">3</span>
+      </button>
+      <button class="sb-link" onclick="showPage('applied', this)">
+        <img src="/Assets/JobSeeker/test.png" width="20" alt=""> My Applications
+      </button>
+      <button class="sb-link" onclick="showPage('interviews', this)">
+        <img src="/Assets/JobSeeker/calendar.png" width="20" alt=""> Interviews
+      </button>
+
+      <div class="sb-section">Profile</div>
+      <button class="sb-link" onclick="showPage('profile', this)">
+        <img src="/Assets/JobSeeker/user (5).png" width="20" alt=""> My Profile
+      </button>
+      <button class="sb-link" onclick="showPage('resume', this)">
+        <img src="/Assets/JobSeeker/user-profile.png" width="20" alt=""> Resume Builder
+      </button>
+      <button class="sb-link" onclick="showPage('notifications', this)">
+        <img src="/Assets/JobSeeker/notification-bell (1).png" width="20" alt=""> Notifications
+        <span class="sb-count" id="notifCount">2</span>
+      </button>
+
+      <div class="sb-section">Account</div>
+      <button class="sb-link" onclick="showPage('settings', this)">
+        <img src="/Assets/JobSeeker/gear (1).png" width="20" alt=""> Settings
+      </button>
+      <button class="sb-link logout" onclick="doLogout()">
+        <img src="/Assets/JobSeeker/log-out.png" width="20" alt=""> Logout
+      </button>
+    </nav>
+
+    <div class="sb-footer">Job Seeker Dashboard v1.0</div>
+  </aside>
+
+  <!-- =====================================================
+       TOP NAVIGATION BAR
+  ===================================================== -->
+  <div class="topbar">
+    <!-- Left: hamburger + page title -->
+    <div class="tb-left" style="display:flex;align-items:center;gap:12px;">
+      <!-- Hamburger button for mobile sidebar toggle -->
+      <button class="tb-btn" id="hamburger" onclick="toggleSidebar()"
+              style="border:none;background:none;font-size:20px;color:var(--text-sec);cursor:pointer;">
+        <i class="bi bi-list"></i>
+      </button>
+      <div>
+        <h6 id="pageTitle">Dashboard</h6>
+        <p  id="pageSubtitle">Welcome back, Gokz</p>
+      </div>
+    </div>
+
+    <div class="tb-right">
+      <!-- Notification bell with unread dot -->
+      <div style="position:relative;">
+        <button class="tb-btn" onclick="toggleDropdown('notifDD', event)">
+          <i class="bi bi-bell"></i>
+          <span class="tb-dot"></span>
+        </button>
+
+        <!-- Notification dropdown -->
+        <div class="dropdown notif-dd" id="notifDD">
+          <div class="dd-head">
+            <h6><i class="bi bi-bell-fill"></i> Notifications</h6>
+            <span onclick="toast('Cleared all notifications', 'info')">Clear all</span>
+          </div>
+          <div class="nd-item unread">
+            <div class="nd-icon" style="background:var(--green-light);">
+              <i class="bi bi-check-circle" style="color:var(--green);"></i>
+            </div>
+            <div>
+              <div class="nd-text">Your application to <b>Zoho Corp</b> was shortlisted!</div>
+              <div class="nd-time">10 min ago</div>
+            </div>
+          </div>
+          <div class="nd-item unread">
+            <div class="nd-icon" style="background:var(--purple-light);">
+              <i class="bi bi-calendar-check" style="color:var(--purple);"></i>
+            </div>
+            <div>
+              <div class="nd-text">Interview scheduled — <b>Freshworks</b> on 15 Jun</div>
+              <div class="nd-time">2 hr ago</div>
+            </div>
+          </div>
+          <div class="nd-item">
+            <div class="nd-icon" style="background:var(--primary-light);">
+              <i class="bi bi-briefcase" style="color:var(--primary);"></i>
+            </div>
+            <div>
+              <div class="nd-text">12 new jobs match your profile — <b>SEO Analyst</b></div>
+              <div class="nd-time">Yesterday</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Avatar dropdown -->
+      <div style="position:relative;">
+        <div class="tb-avatar" onclick="toggleDropdown('avatarDD', event)">GP</div>
+
+        <div class="dropdown avatar-dd" id="avatarDD">
+          <div class="av-head">
+            <div class="name">Gokz</div>
+            <div class="role">Job Seeker</div>
+          </div>
+          <button class="av-item" onclick="showPage('profile', null); closeDropdowns();">
+           <img src="/Assets/JobSeeker/user (5).png" width="20" alt=""> My Profile
+          </button>
+          <button class="av-item" onclick="showPage('resume', null); closeDropdowns();">
+            <img src="/Assets/JobSeeker/user-profile.png" width="20" alt=""> Resume Builder
+          </button>
+          <button class="av-item" onclick="showPage('settings', null); closeDropdowns();">
+            <img src="/Assets/JobSeeker/gear (1).png" width="20" alt=""> Settings
+          </button>
+          <button class="av-item danger" onclick="doLogout()">
+            <img src="/Assets/JobSeeker/log-out.png" width="20" alt=""> Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       MAIN CONTENT AREA
+       All pages live here; only one is visible at a time
+  ===================================================== -->
+  <div class="main">
+
+    <!-- ===================================================
+         PAGE 1: DASHBOARD — overview after login
+    =================================================== -->
+    <div class="page active" id="page-dashboard">
+
+      <!-- Summary stat cards -->
+      <div class="cards-row">
+        <div class="stat-card">
+          <div class="stat-ic" style="background:var(--primary-light);">
+            <i class="bi bi-send-fill" style="color:var(--primary);"></i>
+          </div>
+          <div>
+            <div class="stat-val">14</div>
+            <div class="stat-lbl">Applications Sent</div>
+            <div class="stat-trend up">↑ +3 this week</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-ic" style="background:var(--green-light);">
+            <i class="bi bi-bookmark-star-fill" style="color:var(--green);"></i>
+          </div>
+          <div>
+            <div class="stat-val">5</div>
+            <div class="stat-lbl">Shortlisted</div>
+            <div class="stat-trend up">↑ +2</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-ic" style="background:var(--purple-light);">
+            <i class="bi bi-calendar-check-fill" style="color:var(--purple);"></i>
+          </div>
+          <div>
+            <div class="stat-val">3</div>
+            <div class="stat-lbl">Interviews</div>
+            <div class="stat-trend up">↑ +1</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-ic" style="background:var(--amber-light);">
+            <i class="bi bi-bookmark-heart-fill" style="color:var(--amber);"></i>
+          </div>
+          <div>
+            <div class="stat-val">3</div>
+            <div class="stat-lbl">Saved Jobs</div>
+            <div class="stat-trend up">↑ +1</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-ic" style="background:var(--cyan-light);">
+            <i class="bi bi-eye-fill" style="color:var(--cyan);"></i>
+          </div>
+          <div>
+            <div class="stat-val">84</div>
+            <div class="stat-lbl">Profile Views</div>
+            <div class="stat-trend up">↑ +12</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-ic" style="background:var(--red-light);">
+            <i class="bi bi-x-circle-fill" style="color:var(--red);"></i>
+          </div>
+          <div>
+            <div class="stat-val">4</div>
+            <div class="stat-lbl">Rejected</div>
+            <div class="stat-trend dn">↓ -1</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts row -->
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:20px;" class="chart-grid">
+        <div class="card">
+          <div class="card-head">
+            <h6><i class="bi bi-graph-up" style="color:var(--primary);"></i>&nbsp; Application Activity</h6>
+          </div>
+          <div class="card-body">
+            <!-- Line chart — application history -->
+            <canvas id="dashLine" style="height:210px;"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h6><i class="bi bi-pie-chart" style="color:var(--green);"></i>&nbsp; Application Status</h6>
+          </div>
+          <div class="card-body" style="display:flex;align-items:center;justify-content:center;min-height:210px;">
+            <!-- Doughnut chart — status breakdown -->
+            <canvas id="dashDough" style="max-width:200px;max-height:200px;"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile completion card + Recommended jobs side by side -->
+      <div style="display:grid;grid-template-columns:1fr 2fr;gap:16px;" class="chart-grid">
+
+        <!-- Profile completion widget -->
+        <div class="card" style="height:fit-content;">
+          <div class="card-head"><h6><i class="bi bi-person-check" style="color:var(--primary);"></i>&nbsp; Profile Strength</h6></div>
+          <div class="card-body">
+            <div style="text-align:center;margin-bottom:16px;">
+              <div class="sb-avatar" style="width:60px;height:60px;font-size:20px;margin:0 auto 10px;">GP</div>
+              <div style="font-size:15px;font-weight:700;">Gokz</div>
+              <div style="font-size:12px;color:var(--text-muted);">SEO Analyst</div>
+            </div>
+            <div style="margin-bottom:8px;display:flex;justify-content:space-between;font-size:12px;">
+              <span style="font-weight:600;">Profile Completion</span>
+              <span style="color:var(--primary);font-weight:700;">72%</span>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-fill" style="width:72%;"></div>
+            </div>
+            <ul style="margin-top:14px;list-style:none;font-size:12px;color:var(--text-sec);">
+              <li style="padding:4px 0;"><i class="bi bi-check-circle-fill" style="color:var(--green);margin-right:6px;"></i>Basic Info</li>
+              <li style="padding:4px 0;"><i class="bi bi-check-circle-fill" style="color:var(--green);margin-right:6px;"></i>Work Experience</li>
+              <li style="padding:4px 0;"><i class="bi bi-check-circle-fill" style="color:var(--green);margin-right:6px;"></i>Skills Added</li>
+              <li style="padding:4px 0;color:var(--text-muted);"><i class="bi bi-circle" style="margin-right:6px;"></i>Upload Resume</li>
+              <li style="padding:4px 0;color:var(--text-muted);"><i class="bi bi-circle" style="margin-right:6px;"></i>Add Portfolio Link</li>
+            </ul>
+            <button class="btn-outline" style="width:100%;margin-top:12px;" onclick="showPage('profile',null)">
+              <i class="bi bi-pencil"></i> Complete Profile
+            </button>
+          </div>
+        </div>
+
+        <!-- Recommended jobs quick list -->
+        <div class="card">
+          <div class="card-head">
+            <h6><i class="bi bi-stars" style="color:var(--amber);"></i>&nbsp; Recommended for You</h6>
+            <button class="btn-outline" style="font-size:12px;padding:5px 12px;"
+                    onclick="showPage('browse', document.querySelector('[onclick*=browse]'))">
+              View All
+            </button>
+          </div>
+          <div class="card-body" style="padding:8px 12px;" id="recJobsList">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================
+         PAGE 2: BROWSE JOBS — search & filter all jobs
+    =================================================== -->
+    <div class="page" id="page-browse">
+
+      <!-- Search bar + filters -->
+      <div class="filter-bar">
+        <input type="text" class="form-control" id="browseSearch"
+               placeholder="🔍  Job title, company, skills…"
+               oninput="renderBrowse()"/>
+        <select class="form-control" id="browseCategory"
+                style="max-width:160px;" onchange="renderBrowse()">
+          <option value="">All Categories</option>
+          <option>Engineering</option>
+          <option>Design</option>
+          <option>Data Science</option>
+          <option>Marketing</option>
+          <option>HR & Admin</option>
+        </select>
+        <select class="form-control" id="browseType"
+                style="max-width:140px;" onchange="renderBrowse()">
+          <option value="">All Types</option>
+          <option>Full-Time</option>
+          <option>Part-Time</option>
+          <option>Remote</option>
+          <option>Internship</option>
+        </select>
+        <button class="btn-secondary" onclick="document.getElementById('browseSearch').value='';renderBrowse()">
+          <i class="bi bi-x-circle"></i> Clear
+        </button>
+      </div>
+
+      <!-- Job cards rendered by JS -->
+      <div id="browseList"></div>
+    </div>
+
+    <!-- ===================================================
+         PAGE 3: SAVED JOBS — bookmarked jobs
+    =================================================== -->
+    <div class="page" id="page-saved">
+      <div id="savedList"></div>
+    </div>
+
+    <!-- ===================================================
+         PAGE 4: MY APPLICATIONS — all submitted applications
+    =================================================== -->
+    <div class="page" id="page-applied">
+
+      <!-- Mini stat cards for quick counts -->
+      <div class="cards-row" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px;">
+        <div class="stat-card">
+          <div class="stat-ic" style="background:var(--primary-light);">
+            <i class="bi bi-send" style="color:var(--primary);"></i>
+          </div>
+          <div><div class="stat-val">14</div><div class="stat-lbl">Total Sent</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-ic" style="background:var(--amber-light);">
+            <i class="bi bi-hourglass-split" style="color:var(--amber);"></i>
+          </div>
+          <div><div class="stat-val">6</div><div class="stat-lbl">Under Review</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-ic" style="background:var(--green-light);">
+            <i class="bi bi-bookmark-star" style="color:var(--green);"></i>
+          </div>
+          <div><div class="stat-val">5</div><div class="stat-lbl">Shortlisted</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-ic" style="background:var(--red-light);">
+            <i class="bi bi-x-circle" style="color:var(--red);"></i>
+          </div>
+          <div><div class="stat-val">4</div><div class="stat-lbl">Rejected</div></div>
+        </div>
+      </div>
+
+      <!-- Applications table -->
+      <div class="card">
+        <div class="card-head">
+          <h6><i class="bi bi-file-earmark-check" style="color:var(--primary);"></i>&nbsp; My Applications</h6>
+          <input type="text" class="form-control" placeholder="🔍 Search…"
+                 style="max-width:200px;" oninput="filterTbl(this.value,'appTbody')"/>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Job Role</th><th>Company</th><th>Applied On</th>
+                <th>Status</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="appTbody">
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================
+         PAGE 5: INTERVIEWS — upcoming scheduled interviews
+    =================================================== -->
+    <div class="page" id="page-interviews">
+      <div id="interviewList"></div>
+    </div>
+
+    <!-- ===================================================
+         PAGE 6: MY PROFILE — editable profile
+    =================================================== -->
+    <div class="page" id="page-profile">
+      <div style="display:grid;grid-template-columns:1fr 2fr;gap:20px;align-items:start;" class="chart-grid">
+
+        <!-- Profile photo + completion sidebar -->
+        <div class="card">
+          <div class="card-body" style="text-align:center;">
+            <div class="sb-avatar" style="width:72px;height:72px;font-size:24px;margin:0 auto 12px;">GP</div>
+            <div style="font-size:16px;font-weight:800;">Gokz</div>
+            <div style="font-size:12px;color:var(--text-muted);margin:4px 0 14px;">SEO Analyst</div>
+            <span class="badge b-blue">Open to Work</span>
+            <div style="margin-top:18px;text-align:left;">
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;">
+                <span style="font-weight:600;">Profile Strength</span>
+                <span style="color:var(--primary);font-weight:700;">72%</span>
+              </div>
+              <div class="progress-wrap"><div class="progress-fill" style="width:72%;"></div></div>
+            </div>
+            <button class="btn-primary" style="margin-top:16px;width:100%;"
+                    onclick="toast('Photo upload feature coming soon!','info')">
+              <i class="bi bi-camera"></i> Change Photo
+            </button>
+          </div>
+        </div>
+
+        <!-- Editable profile form -->
+        <div>
+          <div class="card">
+            <div class="card-head">
+              <h6><i class="bi bi-person" style="color:var(--primary);"></i>&nbsp; Personal Information</h6>
+            </div>
+            <div class="card-body">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Full Name *</label>
+                  <input type="text" class="form-control" value="Gokz"/>
+                </div>
+                <div class="form-group">
+                  <label>Job Title</label>
+                  <input type="text" class="form-control" value="SEO Analyst"/>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Email *</label>
+                  <input type="email" class="form-control" value="gokz@gmail.com"/>
+                </div>
+                <div class="form-group">
+                  <label>Phone</label>
+                  <input type="tel" class="form-control" value="+91 9876543210"/>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Location</label>
+                  <input type="text" class="form-control" value="Coimbatore, Tamil Nadu"/>
+                </div>
+                <div class="form-group">
+                  <label>Experience</label>
+                  <select class="form-control">
+                    <option>Fresher (0-1 yr)</option>
+                    <option selected>1-3 years</option>
+                    <option>3-5 years</option>
+                    <option>5+ years</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Professional Summary</label>
+                <textarea class="form-control" rows="3">Results-driven SEO Analyst with 5+ years of experience in technical SEO, content optimization, and link-building strategies. Proven track record of increasing organic traffic and improving SERP rankings using data-driven insights.</textarea>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>LinkedIn</label>
+                  <input type="url" class="form-control" placeholder="https://linkedin.com/in/…"/>
+                </div>
+                <div class="form-group">
+                  <label>Portfolio / GitHub</label>
+                  <input type="url" class="form-control" placeholder="https://github.com/…"/>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Skills (comma separated)</label>
+                <input type="text" class="form-control" value="Keyword Research, On-Page & Off-Page SEO Optimization, Technical SEO, SEO Audits, Competitor Analysis"/>
+              </div>
+              <button class="btn-primary" onclick="toast('Profile saved successfully!','success')">
+                <i class="bi bi-check-lg"></i> Save Profile
+              </button>
+            </div>
+          </div>
+
+          <!-- Work experience section -->
+          <div class="card">
+            <div class="card-head">
+              <h6><i class="bi bi-briefcase" style="color:var(--amber);"></i>&nbsp; Work Experience</h6>
+              <button class="btn-primary" style="font-size:12px;padding:5px 12px;"
+                      onclick="toast('Add experience form coming soon!','info')">
+                <i class="bi bi-plus"></i> Add
+              </button>
+            </div>
+            <div class="card-body">
+              <!-- Experience entry -->
+              <div style="padding:12px 0;border-bottom:1px solid var(--border-light);">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                  <div>
+                    <div style="font-weight:700;font-size:14px;">SEO Analyst (Freelancer | 5+ Years Experience)</div>
+                    <div style="font-size:13px;color:var(--text-sec);">Self-Employed | Coimbatore</div>
+                    <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">Jan 2024 – Present · +2 years</div>
+                    <div style="font-size:12px;color:var(--text-sec);margin-top:6px;">
+                      Handled SEO for multiple client websites<br>
+                      Keyword research, on-page & off-page SEO<br>
+                      Technical SEO audits & performance optimization<br>
+                      Improved organic traffic and rankings<br>
+                      Tools: Google Analytics, Search Console, SEMrush<br>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:4px;flex-shrink:0;">
+                    <button class="btn-act ba-blue" onclick="toast('Edit experience','info')">
+                      <i class="bi bi-pencil"></i>
+                    </button>
+                    <button class="btn-act ba-red" onclick="confirmAction('Remove Experience','Remove this experience entry?',()=>toast('Experience removed','success'))">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <!-- Second experience entry -->
+              <div style="padding:12px 0;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                  <div>
+                    <div style="font-weight:700;font-size:14px;">SEO Analyst</div>
+                    <div style="font-size:13px;color:var(--text-sec);">AVSStart Pvt Ltd · Coimbatore</div>
+                    <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">Jun 2020 – Dec 2023 · 3 years</div>
+                    <div style="font-size:12px;color:var(--text-sec);margin-top:6px;">
+                      Keyword research & competitor analysis<br>
+                      On-page & off-page SEO optimization<br> 
+                      Google Analytics & Search Console tracking<br>
+                      Improved organic traffic & search rankings
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:4px;flex-shrink:0;">
+                    <button class="btn-act ba-blue"><i class="bi bi-pencil"></i></button>
+                    <button class="btn-act ba-red"><i class="bi bi-trash"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================
+         PAGE 7: RESUME BUILDER
+    =================================================== -->
+    <div class="page" id="page-resume">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;" class="chart-grid">
+
+        <!-- Resume upload card -->
+        <div class="card">
+          <div class="card-head">
+            <h6><i class="bi bi-cloud-upload" style="color:var(--primary);"></i>&nbsp; Upload Resume</h6>
+          </div>
+          <div class="card-body">
+            <!-- Drag & drop upload zone -->
+            <div style="border:2px dashed var(--border);border-radius:var(--r-sm);
+                        padding:36px;text-align:center;cursor:pointer;
+                        transition:border-color .2s,background .2s;margin-bottom:16px;"
+                 onmouseover="this.style.borderColor='var(--primary)';this.style.background='var(--primary-pale)'"
+                 onmouseout ="this.style.borderColor='var(--border)';this.style.background='transparent'"
+                 onclick="document.getElementById('resumeFile').click()">
+              <i class="bi bi-file-earmark-arrow-up" style="font-size:36px;color:var(--primary);display:block;margin-bottom:8px;"></i>
+              <div style="font-size:14px;font-weight:600;">Click or drag to upload</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">PDF, DOC up to 5MB</div>
+              <input type="file" id="resumeFile" accept=".pdf,.doc,.docx" style="display:none;"
+                     onchange="toast('Resume uploaded successfully!','success')"/>
+            </div>
+            <div style="font-size:13px;font-weight:600;margin-bottom:10px;color:var(--text);">Uploaded Resumes</div>
+            <!-- List of uploaded resumes -->
+            <div id="resumeList">
+              <div style="display:flex;justify-content:space-between;align-items:center;
+                          padding:10px 12px;border:1px solid var(--border);border-radius:var(--r-sm);
+                          margin-bottom:8px;background:#fafbff;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <i class="bi bi-file-earmark-pdf" style="font-size:20px;color:var(--red);"></i>
+                  <div>
+                    <div style="font-size:13px;font-weight:600;">Seo_analyst_freelance_Resume_2025.pdf</div>
+                    <div style="font-size:11px;color:var(--text-muted);">Uploaded on 01 Jun 2025 · 182 KB</div>
+                  </div>
+                </div>
+                <div style="display:flex;gap:4px;">
+                  <button class="btn-act ba-blue" onclick="toast('Downloading resume…','info')">
+                    <i class="bi bi-download"></i>
+                  </button>
+                  <button class="btn-act ba-red"
+                          onclick="confirmAction('Delete Resume','Remove this resume file?',()=>toast('Resume deleted','success'),true)">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;
+                          padding:10px 12px;border:1px solid var(--border);border-radius:var(--r-sm);
+                          background:#fafbff;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <i class="bi bi-file-earmark-word" style="font-size:20px;color:var(--primary);"></i>
+                  <div>
+                    <div style="font-size:13px;font-weight:600;">Gokz_CV.pdf</div>
+                    <div style="font-size:11px;color:var(--text-muted);">Uploaded on 20 May 2025 · 94 KB</div>
+                  </div>
+                </div>
+                <div style="display:flex;gap:4px;">
+                  <button class="btn-act ba-blue" onclick="toast('Downloading…','info')">
+                    <i class="bi bi-download"></i>
+                  </button>
+                  <button class="btn-act ba-red"
+                          onclick="confirmAction('Delete Resume','Remove this resume?',()=>toast('Deleted','success'),true)">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resume builder checklist card -->
+        <div class="card">
+          <div class="card-head">
+            <h6><i class="bi bi-list-check" style="color:var(--green);"></i>&nbsp; Resume Checklist</h6>
+          </div>
+          <div class="card-body">
+            <p style="font-size:13px;color:var(--text-sec);margin-bottom:16px;">
+              A strong resume increases your chances of getting shortlisted. Complete these sections:
+            </p>
+            <!-- Checklist items -->
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer;">
+                <input type="checkbox" checked style="accent-color:var(--primary);width:16px;height:16px;"/>
+                <span>Personal Information (Name, Email, Phone)</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer;">
+                <input type="checkbox" checked style="accent-color:var(--primary);width:16px;height:16px;"/>
+                <span>Professional Summary</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer;">
+                <input type="checkbox" checked style="accent-color:var(--primary);width:16px;height:16px;"/>
+                <span>Work Experience (at least 1 entry)</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer;">
+                <input type="checkbox" checked style="accent-color:var(--primary);width:16px;height:16px;"/>
+                <span>Education Details</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer;">
+                <input type="checkbox" checked style="accent-color:var(--primary);width:16px;height:16px;"/>
+                <span>Skills Section (5+ skills)</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer;">
+                <input type="checkbox" style="accent-color:var(--primary);width:16px;height:16px;"/>
+                <span>Portfolio / GitHub Link</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer;">
+                <input type="checkbox" style="accent-color:var(--primary);width:16px;height:16px;"/>
+                <span>Certifications / Awards</span>
+              </label>
+            </div>
+            <button class="btn-primary" style="margin-top:20px;width:100%;"
+                    onclick="toast('Generating resume PDF…','info')">
+              <i class="bi bi-file-earmark-pdf"></i> Generate Resume PDF
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================
+         PAGE 8: NOTIFICATIONS
+    =================================================== -->
+    <div class="page" id="page-notifications">
+      <div class="card">
+        <div class="card-head">
+          <h6><i class="bi bi-bell" style="color:var(--primary);"></i>&nbsp; All Notifications</h6>
+          <button class="btn-secondary" style="font-size:12px;padding:5px 12px;"
+                  onclick="toast('All marked as read','info')">
+            <i class="bi bi-check2-all"></i> Mark all read
+          </button>
+        </div>
+        <div id="notifPage" style="padding:0 6px 6px;"></div>
+      </div>
+    </div>
+
+    <!-- ===================================================
+         PAGE 9: SETTINGS
+    =================================================== -->
+    <div class="page" id="page-settings">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;" class="chart-grid">
+
+        <!-- Change password -->
+        <div class="card">
+          <div class="card-head">
+            <h6><i class="bi bi-shield-lock" style="color:var(--primary);"></i>&nbsp; Change Password</h6>
+          </div>
+          <div class="card-body">
+            <div class="form-group">
+              <label>Current Password</label>
+              <input type="password" id="curPwd" class="form-control" placeholder="••••••••"/>
+            </div>
+            <div class="form-group">
+              <label>New Password</label>
+              <input type="password" id="newPwd" class="form-control" placeholder="Min 8 characters"/>
+            </div>
+            <div class="form-group">
+              <label>Confirm Password</label>
+              <input type="password" id="cfmPwd" class="form-control" placeholder="Re-enter password"/>
+            </div>
+            <button class="btn-primary" onclick="changePassword()">
+              <i class="bi bi-lock"></i> Update Password
+            </button>
+          </div>
+        </div>
+
+        <!-- Account preferences -->
+        <div class="card">
+          <div class="card-head">
+            <h6><i class="bi bi-toggles" style="color:var(--amber);"></i>&nbsp; Preferences</h6>
+          </div>
+          <div class="card-body">
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-label">Job Alert Emails</div>
+                <div class="toggle-desc">Receive new job matches via email.</div>
+              </div>
+              <input type="checkbox" checked
+                     style="width:38px;height:20px;cursor:pointer;accent-color:var(--primary);"
+                     onchange="toast(this.checked?'Job alerts ON':'Job alerts OFF','info')"/>
+            </div>
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-label">Application Updates</div>
+                <div class="toggle-desc">Notify when employer views your application.</div>
+              </div>
+              <input type="checkbox" checked
+                     style="width:38px;height:20px;cursor:pointer;accent-color:var(--primary);"
+                     onchange="toast(this.checked?'Updates ON':'Updates OFF','info')"/>
+            </div>
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-label">Profile Visibility</div>
+                <div class="toggle-desc">Let employers find your profile.</div>
+              </div>
+              <input type="checkbox" checked
+                     style="width:38px;height:20px;cursor:pointer;accent-color:var(--primary);"
+                     onchange="toast(this.checked?'Profile visible':'Profile hidden','info')"/>
+            </div>
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-label">Open to Work Badge</div>
+                <div class="toggle-desc">Show "Open to Work" on your profile.</div>
+              </div>
+              <input type="checkbox" checked
+                     style="width:38px;height:20px;cursor:pointer;accent-color:var(--primary);"
+                     onchange="toast(this.checked?'Badge shown':'Badge hidden','info')"/>
+            </div>
+            <div style="margin-top:14px;">
+              <button class="btn-primary" onclick="toast('Preferences saved!','success')">
+                <i class="bi bi-check-lg"></i> Save Preferences
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Danger zone -->
+        <div class="card" style="grid-column:1/-1;border-color:#fecaca;">
+          <div class="card-head" style="background:#fef2f2;">
+            <h6 style="color:var(--red);"><i class="bi bi-exclamation-triangle"></i>&nbsp; Danger Zone</h6>
+          </div>
+          <div class="card-body" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+            <div>
+              <div style="font-size:13px;font-weight:600;">Delete Account</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">
+                Permanently delete your account, applications, and all data.
+              </div>
+            </div>
+            <button class="btn-act ba-red" style="font-size:12px;padding:7px 14px;"
+                    onclick="confirmAction('Delete Account','This will permanently delete your account. Are you absolutely sure?',()=>toast('Account deletion requested.','warning'),true)">
+              <i class="bi bi-trash"></i> Delete Account
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- end .main -->
+
+
+  <!-- =====================================================
+       JAVASCRIPT — All logic, data, and rendering
+  ===================================================== -->
+  <script src="/JavaScript/JobSeeker/JobSeeker.js"></script>
+
+  
+</body>
+</html>

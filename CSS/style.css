@@ -1,0 +1,607 @@
+/* ================================================================
+   1. GLOBAL STYLES & TYPOGRAPHY
+   ================================================================ */
+body {
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    padding-top: 80px;
+
+}
+.fw{
+    font-weight: 600;
+}
+
+/* ============================= */
+/* NAVBAR STYLING */
+/* ============================= */
+
+/* Navbar background */
+.navbar {
+    padding: 12px 0;
+    transition: all 0.3s ease;
+}
+
+/* Logo image */
+.navbar-brand img {
+    transition: transform 0.3s ease;
+    height: 45px;
+
+}
+
+.navbar-brand img:hover {
+    transform: scale(1.05);
+}
+
+/* Nav links */
+.navbar .nav-link {
+    font-weight: 500;
+    color: #333;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+/* Hover effect */
+.navbar .nav-link:hover {
+    color: #0d6efd;
+}
+
+/* Underline animation effect */
+.navbar .nav-link::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    left: 0;
+    bottom: -4px;
+    background-color: #0d6efd;
+    transition: width 0.3s ease;
+}
+
+.navbar .nav-link:hover::after {
+    width: 100%;
+}
+
+/* Active link style */
+.navbar .nav-link.active {
+    color: #0d6efd;
+    font-weight: 600;
+}
+
+/* Right buttons */
+.navbar .btn {
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    min-width: 110px;
+}
+
+/* Outline button hover */
+.navbar .btn-outline-primary:hover {
+    background-color: #0d6efd;
+    color: #fff;
+}
+
+/* ============================= */
+/* MOBILE STYLING */
+/* ============================= */
+
+@media (max-width: 991px) {
+
+    /* Center menu in mobile */
+    .navbar-nav {
+        margin-top: 15px;
+    }
+
+    .navbar .nav-link {
+        padding: 10px 0;
+    }
+
+    .navbar .btn {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .navbar .d-flex {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+}
+
+/* ============================= */
+/* STICKY NAV SHADOW EFFECT */
+/* ============================= */
+
+.navbar.sticky-top {
+    backdrop-filter: blur(6px);
+}
+
+/* ================================================================
+   3. HERO SECTION & SEARCH BOX
+   ================================================================ */
+.hero-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 120px 10%; 
+    background:linear-gradient(#83a3df, #ffffff)
+}
+
+.hero-text{
+    width:900px;
+}
+
+.hero-text h1{
+    font-size:45px;
+    margin-bottom:20px;
+    color:#0858ba;
+}
+
+.search-box{
+    display:flex;
+}
+.search-box span{
+    border:1px solid #ccc;
+    color: #0F6DE0;
+}
+.search-box button{
+    padding:12px;
+    width:200px;
+    border:none;
+    background: #0F6DE0;
+    color:white;
+    border-radius:0 5px 5px 0;
+    cursor:pointer;
+}
+
+.hero-img{
+    width:50%;
+    height:350px;
+    opacity: 0;
+    border-radius:1px;
+    transform: translateX(-100px);
+    animation: slideRight 2s ease-out forwards;
+}
+
+@keyframes slideRight {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.search-box .form-control {
+border-left: 0;
+}
+
+.search-box .form-control:focus {
+    box-shadow: none;
+}
+
+/* ================================================================
+   4. FEATURED JOBS SECTION
+   ================================================================ */
+.jobs-container {
+    padding: 60px 0;
+    margin-left: 25px;
+    margin-right: 25px;
+}
+
+.jobs .card-body {
+    padding: 25px;
+    text-align: center;
+    background-color: #ffffff; 
+    border: 1px solid #e0e6ed;
+    border-radius: 15px;
+    transition: 0.3s ease;
+    height: 100%; 
+}
+.featured-top {
+    padding-top: 10px;
+    font-family: 'Poppins' sans-serif;
+    text-align: center;
+}
+.featured-top h1{
+    color: #0F6DE0;
+}
+.row{
+    display: flex;
+    justify-content: center;
+    font-family: 'Poppins' sans-serif;
+}
+.jobs .row .card-body{
+    padding: 12px;
+    text-align: center;
+    border-width: 1px;
+    background-color: #d8e5f9;
+}
+
+.jobs .row .card-body button{
+    color: #0F6DE0;
+}
+.card-body:hover {
+    transform: translateY(-5px);
+}
+#jobsCarousel .carousel-control-prev {
+  left: -60px;   /* move more left */
+}
+
+#jobsCarousel .carousel-control-next {
+  right: -60px;  /* move more right */
+}
+
+/* ================================================================
+   5. HOW IT WORKS SECTION
+   ================================================================ */
+.how-works{
+    background-color: #d8e5f9;
+    font-family: 'Poppins' sans-serif;
+}
+.how-works .how-top{
+    text-align: center;
+}
+.how-works .how-row{
+    display: flex;
+    text-align: center;
+    padding-top: 15px;
+}
+.how-works .how-row p{
+    color: #0F6DE0;   
+}
+.how-row .col-sm-3 {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease;
+}
+
+/* When visible */
+.how-row .col-sm-3.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.how-row .col-sm-3:hover{
+    border-radius: 15px;
+    padding-top: 10px;
+    transform: translateY(-10px) scale(1.03);
+    cursor: pointer;
+}
+.how-row .col-sm-3 img{
+    transition: transform 0.4s ease;
+}
+.how-row .col-sm-3.col-sm-3:hover img{
+ transform: scale(1.2) rotate(8deg);
+}
+
+/* ================================================================
+   6. PROMOTIONAL BANNER & STATS
+   ================================================================ */
+.banner-container .banner-bottom .banner-row{
+    padding-inline-start: 20px;
+    display: flex;
+    text-align: center;
+    justify-content: center;
+}
+.banner .banner-top img{
+    border-radius: 12px;
+}
+.banner-top{
+    display: flex;
+    gap: 100px;
+    justify-content: center;
+}
+.banner-row{
+    gap: 100px;
+}
+.banner{
+    font-family: 'Poppins' sans-serif;
+}
+
+/* ================================================================
+   7. SUCCESS STORIES (CAROUSEL)
+   ================================================================ */
+.success{
+    background-color: #d8e5f9;
+    font-family: 'Poppins' sans-serif;
+}
+.success-top{
+    text-align: center;
+}
+.success-row{
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+.success-card{
+    justify-content: center;
+    border-radius: 50px;
+    padding: 50px;
+    background-color: white;
+}
+.success-card:hover {
+    transform: translateY(-5px);
+}
+.carousel-item .row {
+    display: flex;
+}
+.carousel-item .col-md-4 {
+    display: flex;
+}
+
+.success-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 300px;   
+    transition: 0.3s ease;
+}
+.card-star i {
+    color: #ffc107;
+    margin-right: 3px;
+}
+
+.client {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* ================================================================
+   8. FOOTER SECTION
+   ================================================================ */
+.footer-section {
+    background-color: #f5f7fb;
+    padding-top: 60px;
+    font-weight: 500; 
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 50px;
+    padding-bottom: 40px;
+}
+
+.footer-col {
+    flex: 1;
+}
+
+.footer-col h5 {
+    color:  #0F6DE0;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.footer-desc {
+    margin-top: 20px;
+    color: #555;
+    line-height: 1.6;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 12px;
+}
+
+.footer-col ul li a {
+    text-decoration: none;
+    color: #333;
+    transition: 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color:  #0F6DE0;
+}
+
+.follow-text {
+    margin-top: 25px;
+    font-weight: 500;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+    font-size: 18px;
+    color:  #0F6DE0;
+}
+
+.social-icons i {
+    cursor: pointer;
+}
+
+.footer-bottom {
+    border-top: 1px solid #dcdcdc;
+    padding: 15px 0;
+    background-color: #f5f7fb;
+}
+
+.footer-bottom-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+
+.footer-bottom a {
+    text-decoration: none;
+    margin-left: 20px;
+    color: #333;
+}
+
+.footer-bottom a:hover {
+    color: #0F6DE0;
+}
+
+/* ================================================================
+   9. RESPONSIVE MEDIA QUERIES
+   ================================================================ */
+
+/* Tablet & Smaller Laptops */
+@media (max-width: 992px) {
+    .navbar .container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .navbar-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero-text,
+    .hero-img {
+        width: 100%;
+    }
+    .search-box {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .search-box input {
+        width: 100%;
+    }
+    .search-box button {
+        width: 100%;
+    }
+    .jobs .row {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .how-works .how-row {
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+    }
+    .how-works .col-sm-3 {
+        width: 45%;
+    }
+    .banner-top {
+        flex-direction: column;
+        gap: 40px;
+        text-align: center;
+    }
+    .banner .banner-bottom .banner-row {
+        flex-wrap: wrap;
+        gap: 40px;
+    }
+    .footer-top {
+        flex-direction: column;
+        gap: 30px;
+        text-align: center;
+        align-items: center;
+    }
+    .footer-col .social-icons{
+        justify-content: center;
+    }
+    .footer-bottom-content {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+/* Mobile Phones */
+@media (max-width: 576px) {
+    .hero {
+        padding: 20px;
+    }
+    .hero-text h1 {
+        font-size: 22px;
+    }
+    .hero-img img {
+        width: 100%;
+        height: auto;
+    }
+    .search-wrapper {
+        width: 100%;
+    }
+    .search-field {
+        padding: 10px;
+    }
+    .search-btn {
+        padding: 10px;
+    }
+    .jobs .col-sm-4 {
+        width: 100%;
+    }
+    .how-works .col-sm-3 {
+        width: 100%;
+    }
+    .carousel-item .col-md-4 {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+    .banner-top img {
+        width: 100%;
+    }
+}
+
+/* ================================================================
+   10. MODALS & AUTHENTICATION (LOGIN/SIGNUP)
+   ================================================================ */
+.toast {
+    min-width: 280px;
+    border-radius: 10px;
+    font-size: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+   .btn-close-custom {
+    background-color: #f1f5f9;
+    border-radius: 50%;
+    padding: 12px;
+    transition: all 0.3s ease;
+    opacity: 1;
+}
+
+.btn-close-custom:hover {
+    background-color: #ef4444; 
+    filter: invert(1); 
+    transform: rotate(90deg);
+}
+
+.modal-content {
+    border: none;
+    overflow: hidden;
+}
+
+.input-group-text {
+    color: #64748b;
+}
+
+/* Featured jobs modal */
+.job-highlight {
+    border: 2px solid #0F6DE0 !important;
+    box-shadow: 0 0 15px rgba(15, 109, 224, 0.5);
+    transition: 0.3s;
+}
+/* To Top Bar */
+#backToTop {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    display: none;
+    z-index: 999;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 18px;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Smooth scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+ .how-works, .banner, .success {
+  padding: 60px 0;
+}
